@@ -14,5 +14,4 @@
 - **[OCR-CTC](https://github.com/zibranxo/ocr-ctc)** — A scene-text recognition system built with a CNN–BiLSTM architecture and CTC loss, with an optional attention-based decoder.
 - **[Auto Mailer](https://github.com/zibranxo/auto-mailer)** — An LLM-agnostic outreach agent that researches companies and generates personalized cold emails using resume context and company information.
 - **[Human-AI Text Classifier](https://github.com/zibranxo/human-ai-classifier)** — An experimental text-classification pipeline comparing classical machine-learning, ensemble, deep-learning, and transformer-based approaches to distinguish AI-generated from human-written text.
-- **[SWAYAMSolver](https://github.com/zibranxo/SWAYAMSolver)** — A browser extension that extracts questions from SWAYAM/NPTEL assignments and uses an LLM API to identify matching answer options.
 
