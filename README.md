@@ -23,19 +23,23 @@
 - **Education:** B.Tech in Software Engineering, **Delhi Technological University (DTU)**, Delhi, India
 - **Research:** Former Summer Research Intern, **5G Lab, DTU** (real-time edge computer vision & quantized inference over simulated 5G URLLC)
 - **Focus:** Fault-tolerant backend systems, distributed ledgers, multi-provider LLM gateways, hybrid RAG & evaluation pipelines, and upstream open-source engineering
-- **Open-source footprint:** **22 merged PRs** and **14 open PRs** across **18 external repositories** (including `mlflow/mlflow`, `EvolvingLMMs-Lab/the-harness`, `pytorch/pytorch`, `vllm-project/vllm`, `BerriAI/litellm`, `keras-team/keras-hub`, and `allenai/Olmo-core`)
+<!-- AUTO:OSS_BULLET:START -->
+- **Open-source footprint:** **22 merged PRs** and **14 open PRs** across **18 external repositories** (including `mlflow/mlflow`, `EvolvingLMMs-Lab/the-harness`, `pytorch/pytorch`, `vllm-project/vllm`, `BerriAI/litellm`, `keras-team/keras-hub`, `allenai/Olmo-core`)
+<!-- AUTO:OSS_BULLET:END -->
 
 <br />
 
 ### `02` &nbsp;activity & contributions
 
+<!-- AUTO:METRICS_BLOCK:START -->
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-light.svg" />
-    <img alt="GitHub engineering metrics for Arnav Sagar (zibranxo): 713 contributions in the last year, 5-day current streak, 9-day longest streak, 22 merged external OSS pull requests, 14 open pull requests across 18 external repositories, plus language breakdown and 52-week weekly activity sparkline." src="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-dark.svg" width="100%" />
+    <img alt="GitHub engineering metrics for Arnav Sagar (zibranxo): 715 contributions in the last year, 5-day current streak, 9-day longest streak, 22 merged external OSS pull requests, 14 open pull requests across 18 external repositories, plus language breakdown and 52-week weekly activity sparkline." src="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-dark.svg" width="100%" />
   </picture>
 </div>
+<!-- AUTO:METRICS_BLOCK:END -->
 
 <br />
 
@@ -47,11 +51,13 @@
   </picture>
 </div>
 
+<!-- AUTO:STATS_CAPTION:START -->
 <p align="center">
   <sub>
-    713 contributions in the last year &nbsp;·&nbsp; 22 merged / 14 open external OSS PRs &nbsp;·&nbsp; 18 external repositories &nbsp;·&nbsp; live machine-readable data in <a href="https://raw.githubusercontent.com/zibranxo/zibranxo/output/profile.json"><code>profile.json</code></a>
+    715 contributions in the last year &nbsp;·&nbsp; 22 merged / 14 open external OSS PRs &nbsp;·&nbsp; 18 external repositories &nbsp;·&nbsp; updated 2026-12-26 &nbsp;·&nbsp; live data in <a href="https://raw.githubusercontent.com/zibranxo/zibranxo/output/profile.json"><code>profile.json</code></a>
   </sub>
 </p>
+<!-- AUTO:STATS_CAPTION:END -->
 
 <br />
 
@@ -131,6 +137,7 @@
 
 ### `05` &nbsp;open source
 
+<!-- AUTO:OSS_SECTION:START -->
 **22 merged PRs** and **14 open PRs** across **18 external repositories** (39 total pull requests, excluding forks/personal repos).
 
 #### Merged Contributions
@@ -158,6 +165,7 @@
 | [`IFCA-Advanced-Computing/frouros`](https://github.com/IFCA-Advanced-Computing/frouros/pull/404) | 1 | Added Optimistic ADWIN drift detector |
 | [`interviewstreet/hiring-agent`](https://github.com/interviewstreet/hiring-agent/pull/511) | 1 | Impact-weighted OSS evidence engine (GraphQL + REST fallback) |
 | [`wwrechard/pydlm`](https://github.com/wwrechard/pydlm/pull/90) · [`thedatumorg/TSB-AD`](https://github.com/thedatumorg/TSB-AD/pull/100) | 2 | Dynamic-component feature normalization docs &amp; benchmark dataset provenance docs |
+<!-- AUTO:OSS_SECTION:END -->
 
 <br />
 
