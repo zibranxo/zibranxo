@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 12" width="880" height="12" aria-hidden="true">
+  <defs>
+    <linearGradient id="sheen-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64748B" stop-opacity="0" />
+      <stop offset="50%" stop-color="#0F172A" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#64748B" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="line-l">
+      <rect x="0" y="5" width="880" height="1.5" />
+    </clipPath>
+  </defs>
+  <rect x="0" y="5.5" width="880" height="1" fill="#D0D7DE" />
+  <g clip-path="url(#line-l)">
+    <rect x="-140" y="5" width="140" height="1.5" fill="url(#sheen-l)">
+      <animate attributeName="x" values="-140;880" dur="7s" repeatCount="indefinite" />
+    </rect>
+  </g>
+</svg>
