@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import urllib.request
 from datetime import date, datetime, timezone
@@ -195,6 +196,8 @@ def fetch_external_prs(login: str) -> dict:
     repos_open: dict[str, int] = {}
     all_repos: set[str] = set()
     recent_merged: list[dict] = []
+    titles_merged: dict[str, list[str]] = {}
+    titles_open: dict[str, list[str]] = {}
     cursor: str | None = None
     login_lower = login.lower()
 
@@ -209,20 +212,25 @@ def fetch_external_prs(login: str) -> dict:
             if owner.lower() == login_lower:
                 continue
             nwo = repo["nameWithOwner"]
+            title = (pr.get("title") or "").strip()
             all_repos.add(nwo)
             state = pr.get("state", "")
             if state == "MERGED":
                 merged += 1
                 repos_merged[nwo] = repos_merged.get(nwo, 0) + 1
+                if title:
+                    titles_merged.setdefault(nwo, []).append(title)
                 if len(recent_merged) < 15:
                     recent_merged.append({
                         "repo": nwo,
-                        "title": pr.get("title", ""),
+                        "title": title,
                         "url": pr.get("url", ""),
                     })
             elif state == "OPEN":
                 opened += 1
                 repos_open[nwo] = repos_open.get(nwo, 0) + 1
+                if title:
+                    titles_open.setdefault(nwo, []).append(title)
             else:
                 closed += 1
 
@@ -238,6 +246,8 @@ def fetch_external_prs(login: str) -> dict:
         "external_repos": len(all_repos),
         "merged_by_repo": repos_merged,
         "open_by_repo": repos_open,
+        "titles_merged": titles_merged,
+        "titles_open": titles_open,
         "recent_merged": recent_merged,
     }
 
@@ -717,6 +727,168 @@ def build_profile_json(
     }
 
 
+REPO_HIGHLIGHTS: dict[str, str] = {
+    "lakshaychhaba0001-sys/openbench-ai": (
+        "Native Google Gemini & Anthropic Messages adapters, wheel dataset packaging, "
+        "near-duplicate search speedup, token/cost run diffs, JSONL Unicode fix, Hindi dataset, issue forms"
+    ),
+    "cassandra/home-information": (
+        "Event dedup across security boundaries, SensorHistory cold-start dedup, "
+        "antinode lifecycle hooks, touch gesture fix, full-screen camera toggle"
+    ),
+    "Brdx47/Ads-Spy": (
+        "Helper APIs (`advertiser_ad_count`, `active_ads`, `ended_ads`), "
+        "sample dataset, docstring examples"
+    ),
+    "EvolvingLMMs-Lab/the-harness": "Added Discord Bot and Telegram Bot channel packages",
+    "mlflow/mlflow": "Validate trace existence in `link_prompts_to_trace` (fixes `#24067`)",
+    "selimfirat/pysad": "Input validation for `num_instances`, `num_features`, and `magnitude`",
+    "BerriAI/litellm": (
+        "Configurable router input truncation, `DELETE /v1/videos/{video_id}` proxy route, "
+        "Redis budget spend eviction"
+    ),
+    "exmergo/dex": "Schedule derivation scaling for deep chains/large schemas, non-BMP round-tripping",
+    "pytorch/pytorch": "AOTAutograd: preserve forward output subclass `SymInt` slots on mid-trace specialization",
+    "vllm-project/vllm": "Speculative Decoding: disable `ReplaySSM` for standalone draft models",
+    "keras-team/keras-hub": "ViT Hugging Face converter weight prefix handling for unprefixed checkpoints",
+    "allenai/Olmo-core": "`DionConfig` / `NorMuonConfig` fixes, 3D+ param flattening, and `Dion3Config`",
+    "openclaw/openclaw": "Non-blocking chat automation badge updates",
+    "IFCA-Advanced-Computing/frouros": "Added Optimistic ADWIN drift detector",
+    "interviewstreet/hiring-agent": "Impact-weighted OSS evidence engine (GraphQL + REST fallback)",
+    "wwrechard/pydlm": "Dynamic-component feature normalization docs",
+    "thedatumorg/TSB-AD": "Benchmark dataset provenance docs",
+}
+
+NOTABLE_REPOS = [
+    "mlflow/mlflow",
+    "EvolvingLMMs-Lab/the-harness",
+    "pytorch/pytorch",
+    "vllm-project/vllm",
+    "BerriAI/litellm",
+    "keras-team/keras-hub",
+    "allenai/Olmo-core",
+]
+
+
+def md_escape_cell(text: str) -> str:
+    return text.replace("|", "\\|").replace("\r", " ").replace("\n", " ").strip()
+
+
+def format_repo_summary(repo: str, titles: list[str]) -> str:
+    if repo in REPO_HIGHLIGHTS:
+        return md_escape_cell(REPO_HIGHLIGHTS[repo])
+    if not titles:
+        return "Open-source contribution"
+    shown = [t.strip() for t in titles[:2] if t.strip()]
+    summary = "; ".join(shown)
+    if len(summary) > 150:
+        summary = summary[:147].rstrip() + "..."
+    return md_escape_cell(summary)
+
+
+def build_oss_table(counts: dict[str, int], titles_map: dict[str, list[str]], state_query: str) -> str:
+    if not counts:
+        return "_No entries yet._"
+    ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0].lower()))
+    lines = [
+        "| Repository | PRs | Summary |",
+        "| :--- | :---: | :--- |",
+    ]
+    for repo, count in ranked:
+        url = f"https://github.com/{repo}/pulls?q=author%3A{USERNAME}+{state_query}"
+        summary = format_repo_summary(repo, titles_map.get(repo, []))
+        lines.append(f"| [`{repo}`]({url}) | {count} | {summary} |")
+    return "\n".join(lines)
+
+
+def replace_marker(content: str, name: str, body: str) -> str:
+    start = f"<!-- AUTO:{name}:START -->"
+    end = f"<!-- AUTO:{name}:END -->"
+    pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.DOTALL)
+    replacement = f"{start}\n{body}\n{end}"
+    if not pattern.search(content):
+        return content
+    return pattern.sub(lambda _: replacement, content, count=1)
+
+
+def update_readme(
+    readme_path: Path,
+    total_contribs: int,
+    current_streak: int,
+    longest_streak: int,
+    prs: dict,
+    updated_str: str,
+) -> bool:
+    """Update marked auto-sync blocks in README.md. Return True if file changed."""
+    if not readme_path.exists():
+        return False
+
+    original = readme_path.read_text(encoding="utf-8")
+    updated = original
+
+    all_active_repos = set(prs["merged_by_repo"]) | set(prs["open_by_repo"])
+    notable = [r for r in NOTABLE_REPOS if r in all_active_repos]
+    notable_str = ", ".join(f"`{r}`" for r in notable) if notable else "multiple upstream codebases"
+
+    oss_bullet = (
+        f"- **Open-source footprint:** **{prs['merged']} merged PRs** and "
+        f"**{prs['open']} open PRs** across **{prs['external_repos']} external repositories**"
+        f" (including {notable_str})"
+    )
+    updated = replace_marker(updated, "OSS_BULLET", oss_bullet)
+
+    metrics_alt = (
+        f"GitHub engineering metrics for Arnav Sagar ({USERNAME}): "
+        f"{total_contribs:,} contributions in the last year, "
+        f"{current_streak}-day current streak, {longest_streak}-day longest streak, "
+        f"{prs['merged']} merged external OSS pull requests, "
+        f"{prs['open']} open pull requests across {prs['external_repos']} external repositories, "
+        f"plus language breakdown and 52-week weekly activity sparkline."
+    )
+    metrics_block = (
+        f'<div align="center">\n'
+        f'  <picture>\n'
+        f'    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/{USERNAME}/{USERNAME}/output/metrics-dark.svg" />\n'
+        f'    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/{USERNAME}/{USERNAME}/output/metrics-light.svg" />\n'
+        f'    <img alt="{xml_escape(metrics_alt)}" src="https://raw.githubusercontent.com/{USERNAME}/{USERNAME}/output/metrics-dark.svg" width="100%" />\n'
+        f'  </picture>\n'
+        f'</div>'
+    )
+    updated = replace_marker(updated, "METRICS_BLOCK", metrics_block)
+
+    stats_caption = (
+        f'<p align="center">\n'
+        f'  <sub>\n'
+        f'    {total_contribs:,} contributions in the last year &nbsp;·&nbsp; '
+        f'{prs["merged"]} merged / {prs["open"]} open external OSS PRs &nbsp;·&nbsp; '
+        f'{prs["external_repos"]} external repositories &nbsp;·&nbsp; '
+        f'updated {updated_str} &nbsp;·&nbsp; '
+        f'live data in <a href="https://raw.githubusercontent.com/{USERNAME}/{USERNAME}/output/profile.json"><code>profile.json</code></a>\n'
+        f'  </sub>\n'
+        f'</p>'
+    )
+    updated = replace_marker(updated, "STATS_CAPTION", stats_caption)
+
+    total_prs = prs["merged"] + prs["open"] + prs["closed"]
+    merged_table = build_oss_table(prs["merged_by_repo"], prs.get("titles_merged", {}), "is%3Amerged")
+    open_table = build_oss_table(prs["open_by_repo"], prs.get("titles_open", {}), "is%3Aopen")
+    oss_section = (
+        f"**{prs['merged']} merged PRs** and **{prs['open']} open PRs** across "
+        f"**{prs['external_repos']} external repositories** "
+        f"({total_prs} total pull requests, excluding forks/personal repos).\n\n"
+        f"#### Merged Contributions\n\n"
+        f"{merged_table}\n\n"
+        f"#### Active Pull Requests (In Review)\n\n"
+        f"{open_table}"
+    )
+    updated = replace_marker(updated, "OSS_SECTION", oss_section)
+
+    if updated != original:
+        readme_path.write_text(updated, encoding="utf-8")
+        return True
+    return False
+
+
 def main() -> int:
     if not TOKEN:
         print("Error: GITHUB_TOKEN is required", file=sys.stderr)
@@ -781,6 +953,18 @@ def main() -> int:
     j_path = OUT_DIR / "profile.json"
     j_path.write_text(json.dumps(profile_json, indent=2), encoding="utf-8")
     print(f"Wrote {j_path}")
+
+    readme_path = Path(os.environ.get("README_PATH", "README.md"))
+    if os.environ.get("UPDATE_README", "1") == "1":
+        changed = update_readme(
+            readme_path=readme_path,
+            total_contribs=total_contribs,
+            current_streak=current_streak,
+            longest_streak=longest_streak,
+            prs=prs,
+            updated_str=updated_str,
+        )
+        print(f"README updated: {changed}")
 
     return 0
 
