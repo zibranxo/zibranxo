@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""Generate monochrome ink & slate profile metrics SVGs (dark & light)."""
+"""Generate monochrome ink & slate profile visuals (dark & light) + profile.json.
+
+Produces:
+  - dist/contributions-dark.svg   (always-visible 52-week grid + non-destructive sweep)
+  - dist/contributions-light.svg  (always-visible 52-week grid + non-destructive sweep)
+  - dist/metrics-dark.svg         (KPI strip + language bar + 52-week sparkline)
+  - dist/metrics-light.svg        (KPI strip + language bar + 52-week sparkline)
+  - dist/profile.json             (machine-readable summary for AI/search consumers)
+"""
 
 from __future__ import annotations
 
@@ -19,13 +27,28 @@ GRAPHQL_URL = "https://api.github.com/graphql"
 PROFILE_QUERY = """
 query($login: String!) {
   user(login: $login) {
+    name
+    bio
+    company
+    location
+    email
+    url
+    socialAccounts(first: 10) {
+      nodes {
+        provider
+        url
+      }
+    }
     contributionsCollection {
       contributionCalendar {
         totalContributions
         weeks {
+          firstDay
           contributionDays {
             date
+            weekday
             contributionCount
+            contributionLevel
           }
         }
       }
@@ -39,6 +62,15 @@ query($login: String!) {
     ) {
       nodes {
         name
+        description
+        url
+        repositoryTopics(first: 12) {
+          nodes {
+            topic {
+              name
+            }
+          }
+        }
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
           edges {
             size
@@ -62,6 +94,8 @@ query($login: String!, $cursor: String) {
         endCursor
       }
       nodes {
+        title
+        url
         state
         repository {
           nameWithOwner
@@ -76,6 +110,25 @@ query($login: String!, $cursor: String) {
 }
 """
 
+LEVEL_INDEX = {
+    "NONE": 0,
+    "FIRST_QUARTILE": 1,
+    "SECOND_QUARTILE": 2,
+    "THIRD_QUARTILE": 3,
+    "FOURTH_QUARTILE": 4,
+}
+
+MONTH_ABBR = [
+    "", "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+]
+
+DISPLAY_NAMES = {
+    "Jupyter Notebook": "Jupyter",
+    "Objective-C": "Obj-C",
+    "Visual Basic .NET": "VB.NET",
+}
+
 
 def graphql(query: str, variables: dict) -> dict:
     payload = json.dumps({"query": query, "variables": variables}).encode("utf-8")
@@ -85,7 +138,7 @@ def graphql(query: str, variables: dict) -> dict:
         headers={
             "Authorization": f"Bearer {TOKEN}",
             "Content-Type": "application/json",
-            "User-Agent": "zibranxo-profile-metrics/1.0",
+            "User-Agent": "zibranxo-profile-visuals/2.0",
         },
         method="POST",
     )
@@ -94,6 +147,15 @@ def graphql(query: str, variables: dict) -> dict:
     if "errors" in data and not data.get("data"):
         raise RuntimeError(f"GraphQL error: {data['errors']}")
     return data["data"]
+
+
+def xml_escape(text: str) -> str:
+    return (
+        text.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
 
 
 def compute_streaks(days: list[dict]) -> tuple[int, int]:
@@ -111,7 +173,6 @@ def compute_streaks(days: list[dict]) -> tuple[int, int]:
         else:
             running = 0
 
-    # Current streak: walk backwards; allow today to be 0 if yesterday had activity
     today_iso = date.today().isoformat()
     idx = len(days) - 1
     if days[idx]["date"] == today_iso and days[idx]["contributionCount"] == 0 and idx > 0:
@@ -125,15 +186,19 @@ def compute_streaks(days: list[dict]) -> tuple[int, int]:
     return current, longest
 
 
-def fetch_external_prs(login: str) -> tuple[int, int, int]:
-    """Return (merged_count, open_count, distinct_repo_count) for external public PRs."""
+def fetch_external_prs(login: str) -> dict:
+    """Return summary dict of external public PRs across repositories."""
     merged = 0
     opened = 0
-    repos: set[str] = set()
+    closed = 0
+    repos_merged: dict[str, int] = {}
+    repos_open: dict[str, int] = {}
+    all_repos: set[str] = set()
+    recent_merged: list[dict] = []
     cursor: str | None = None
     login_lower = login.lower()
 
-    for _ in range(15):  # safety cap: up to 1,500 PRs
+    for _ in range(15):
         data = graphql(PRS_QUERY, {"login": login, "cursor": cursor})
         conn = data["user"]["pullRequests"]
         for pr in conn["nodes"]:
@@ -143,25 +208,43 @@ def fetch_external_prs(login: str) -> tuple[int, int, int]:
             owner = (repo.get("owner") or {}).get("login", "")
             if owner.lower() == login_lower:
                 continue
-            repos.add(repo["nameWithOwner"])
+            nwo = repo["nameWithOwner"]
+            all_repos.add(nwo)
             state = pr.get("state", "")
             if state == "MERGED":
                 merged += 1
+                repos_merged[nwo] = repos_merged.get(nwo, 0) + 1
+                if len(recent_merged) < 15:
+                    recent_merged.append({
+                        "repo": nwo,
+                        "title": pr.get("title", ""),
+                        "url": pr.get("url", ""),
+                    })
             elif state == "OPEN":
                 opened += 1
+                repos_open[nwo] = repos_open.get(nwo, 0) + 1
+            else:
+                closed += 1
 
         page_info = conn["pageInfo"]
         if not page_info["hasNextPage"]:
             break
         cursor = page_info["endCursor"]
 
-    return merged, opened, len(repos)
+    return {
+        "merged": merged,
+        "open": opened,
+        "closed": closed,
+        "external_repos": len(all_repos),
+        "merged_by_repo": repos_merged,
+        "open_by_repo": repos_open,
+        "recent_merged": recent_merged,
+    }
 
 
 def aggregate_languages(repo_nodes: list[dict], top_n: int = 5) -> list[tuple[str, float]]:
     totals: dict[str, int] = {}
     for repo in repo_nodes:
-        # Skip the profile config repo itself so its Colab exercise doesn't skew stats
         if repo.get("name", "").lower() == USERNAME.lower():
             continue
         edges = ((repo.get("languages") or {}).get("edges")) or []
@@ -176,7 +259,9 @@ def aggregate_languages(repo_nodes: list[dict], top_n: int = 5) -> list[tuple[st
     return [(name, (size / grand) * 100.0) for name, size in ranked]
 
 
-def sparkline_paths(weekly: list[int], x0: float, y0: float, width: float, height: float) -> tuple[str, str, float, float]:
+def sparkline_paths(
+    weekly: list[int], x0: float, y0: float, width: float, height: float
+) -> tuple[str, str, float, float]:
     n = len(weekly)
     if n < 2:
         return "", "", x0, y0 + height
@@ -192,16 +277,203 @@ def sparkline_paths(weekly: list[int], x0: float, y0: float, width: float, heigh
     return line_d, area_d, pts[-1][0], pts[-1][1]
 
 
-def xml_escape(text: str) -> str:
-    return (
-        text.replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-        .replace('"', "&quot;")
-    )
+def render_contributions_svg(
+    theme: str,
+    weeks: list[dict],
+    total_contribs: int,
+    current_streak: int,
+    longest_streak: int,
+    updated_str: str,
+) -> str:
+    """Render an always-visible monochrome contribution grid with additive overlays.
+
+    Every contribution cell stays permanently visible at 100% opacity. The only
+    animations are:
+      1. A translucent light sweep gliding over the top of the grid.
+      2. A subtle outer halo pulse on peak (level 4) cells.
+    """
+    if theme == "dark":
+        p = {
+            "bg": "#0D1117",
+            "border": "#21262D",
+            "divider": "#1F242C",
+            "ink": "#E6EDF3",
+            "sub": "#8B949E",
+            "muted": "#6E7681",
+            "levels": ["#161B22", "#2D3748", "#4A5568", "#8B949E", "#E6EDF3"],
+            "empty_stroke": "#1F242C",
+            "sweep": "#FFFFFF",
+            "sweep_op": "0.11",
+            "pulse": "#E6EDF3",
+        }
+    else:
+        p = {
+            "bg": "#FFFFFF",
+            "border": "#D0D7DE",
+            "divider": "#E6EBF1",
+            "ink": "#0F172A",
+            "sub": "#57606A",
+            "muted": "#6E7781",
+            "levels": ["#EBEDF0", "#CBD5E1", "#94A3B8", "#475569", "#0F172A"],
+            "empty_stroke": "#E2E8F0",
+            "sweep": "#0F172A",
+            "sweep_op": "0.06",
+            "pulse": "#334155",
+        }
+
+    # Layout constants (880x206)
+    cell = 11.0
+    gap = 3.0
+    pitch = cell + gap
+    num_weeks = len(weeks)
+    grid_w = num_weeks * pitch - gap
+    grid_h = 7 * pitch - gap
+    x0 = 88.0  # room for Mon/Wed/Fri labels; right margin matches nicely
+    y0 = 64.0
+
+    # Keep grid nicely centered if fewer/more than 53 weeks
+    avail_w = 880.0 - 48.0 - 48.0 - 28.0  # leave room for day labels
+    if grid_w < avail_w:
+        x0 = 48.0 + 28.0 + (avail_w - grid_w) / 2.0
+
+    all_days = [d for w in weeks for d in w["contributionDays"]]
+    active_days = sum(1 for d in all_days if d["contributionCount"] > 0)
+    peak_day = max((d["contributionCount"] for d in all_days), default=0)
+
+    # Month labels placed above the week where a new month begins (avoid crowding)
+    month_labels: list[str] = []
+    last_month = -1
+    last_label_x = -999.0
+    for wi, w in enumerate(weeks):
+        first_day = w.get("firstDay", "")
+        if len(first_day) >= 7:
+            month = int(first_day[5:7])
+            if month != last_month:
+                mx = x0 + wi * pitch
+                if mx - last_label_x >= 34:
+                    month_labels.append(
+                        f'<text x="{mx:.1f}" y="{y0 - 8:.1f}" '
+                        f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+                        f'font-size="9.5" fill="{p["muted"]}">{MONTH_ABBR[month]}</text>'
+                    )
+                    last_label_x = mx
+                last_month = month
+
+    # Day labels
+    day_labels: list[str] = []
+    for row, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        dy = y0 + row * pitch + 8.5
+        day_labels.append(
+            f'<text x="{x0 - 8:.1f}" y="{dy:.1f}" text-anchor="end" '
+            f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+            f'font-size="9.5" fill="{p["muted"]}">{label}</text>'
+        )
+
+    # Contribution squares (always 100% visible) + non-destructive peak halos
+    cells_svg: list[str] = []
+    halos_svg: list[str] = []
+    peak_candidates: list[tuple[int, float, float]] = []
+
+    for wi, w in enumerate(weeks):
+        for d in w["contributionDays"]:
+            row = int(d.get("weekday", 0))
+            count = int(d["contributionCount"])
+            lvl_key = d.get("contributionLevel", "NONE")
+            lvl = LEVEL_INDEX.get(lvl_key, 0)
+            cx = x0 + wi * pitch
+            cy = y0 + row * pitch
+            fill = p["levels"][lvl]
+            stroke_attr = f' stroke="{p["empty_stroke"]}" stroke-width="0.5"' if lvl == 0 else ""
+            title = xml_escape(f"{d['date']}: {count} contribution{'s' if count != 1 else ''}")
+            cells_svg.append(
+                f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell:.0f}" height="{cell:.0f}" '
+                f'rx="2.5" fill="{fill}"{stroke_attr}><title>{title}</title></rect>'
+            )
+            if lvl == 4:
+                peak_candidates.append((count, cx, cy))
+
+    # Animate subtle outer halo on up to 16 peak days (additive only — never hides cells)
+    peak_candidates.sort(key=lambda t: t[0], reverse=True)
+    for idx, (_, cx, cy) in enumerate(peak_candidates[:16]):
+        begin = (idx * 0.45) % 4.5
+        halos_svg.append(
+            f'<rect x="{cx - 1.5:.1f}" y="{cy - 1.5:.1f}" width="{cell + 3:.0f}" height="{cell + 3:.0f}" '
+            f'rx="3.5" fill="none" stroke="{p["pulse"]}" stroke-width="0.9" opacity="0">'
+            f'<animate attributeName="opacity" values="0;0.48;0" dur="4.5s" '
+            f'begin="{begin:.2f}s" repeatCount="indefinite" />'
+            f'</rect>'
+        )
+
+    # Legend (Less [][][][][] More)
+    legend_x = x0 + grid_w - 118.0
+    legend_y = y0 + grid_h + 22.0
+    legend_rects: list[str] = []
+    for i, c in enumerate(p["levels"]):
+        lx = legend_x + 30.0 + i * 13.0
+        st = f' stroke="{p["empty_stroke"]}" stroke-width="0.5"' if i == 0 else ""
+        legend_rects.append(
+            f'<rect x="{lx:.1f}" y="{legend_y - 8.5:.1f}" width="10" height="10" rx="2" fill="{c}"{st} />'
+        )
+
+    sweep_start = x0 - 110.0
+    sweep_end = x0 + grid_w + 20.0
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 206" width="880" height="206" role="img" aria-label="Always-visible contribution calendar for {xml_escape(USERNAME)}: {total_contribs:,} contributions in the last year, {active_days} active days, peak {peak_day} in a day, current streak {current_streak} days, longest streak {longest_streak} days.">
+  <defs>
+    <linearGradient id="grid-sweep-{theme}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{p['sweep']}" stop-opacity="0" />
+      <stop offset="50%" stop-color="{p['sweep']}" stop-opacity="{p['sweep_op']}" />
+      <stop offset="100%" stop-color="{p['sweep']}" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="grid-clip-{theme}">
+      <rect x="{x0 - 2:.1f}" y="{y0 - 2:.1f}" width="{grid_w + 4:.1f}" height="{grid_h + 4:.1f}" rx="4" />
+    </clipPath>
+    <clipPath id="contrib-card-{theme}">
+      <rect x="0.5" y="0.5" width="879" height="205" rx="10" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#contrib-card-{theme})">
+    <rect width="880" height="206" fill="{p['bg']}" />
+
+    <!-- Header -->
+    <text x="48" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.4" fill="{p['muted']}">CONTRIBUTION GRID · ALL 52 WEEKS VISIBLE</text>
+    <text x="832" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="{p['sub']}"><tspan fill="{p['ink']}" font-weight="600">{total_contribs:,}</tspan> contributions  ·  {current_streak}d streak  ·  {longest_streak}d best</text>
+
+    <!-- Month & day labels -->
+    {''.join(month_labels)}
+    {''.join(day_labels)}
+
+    <!-- All contribution cells (permanently visible) -->
+    <g>
+      {''.join(cells_svg)}
+    </g>
+
+    <!-- Additive peak-day halo pulse (non-destructive) -->
+    <g>
+      {''.join(halos_svg)}
+    </g>
+
+    <!-- Additive translucent light sweep (non-destructive) -->
+    <g clip-path="url(#grid-clip-{theme})">
+      <rect x="{sweep_start:.1f}" y="{y0 - 2:.1f}" width="104" height="{grid_h + 4:.1f}" fill="url(#grid-sweep-{theme})">
+        <animate attributeName="x" values="{sweep_start:.1f};{sweep_end:.1f};{sweep_end:.1f}" keyTimes="0;0.72;1" dur="9.5s" repeatCount="indefinite" />
+      </rect>
+    </g>
+
+    <!-- Footer metadata & legend -->
+    <text x="{x0:.1f}" y="{legend_y:.1f}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="{p['muted']}">{active_days} active days  ·  peak day: {peak_day}  ·  updated {xml_escape(updated_str)} utc</text>
+    <text x="{legend_x + 24.0:.1f}" y="{legend_y:.1f}" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="{p['muted']}">Less</text>
+    {''.join(legend_rects)}
+    <text x="{legend_x + 99.0:.1f}" y="{legend_y:.1f}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="{p['muted']}">More</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="879" height="205" rx="10" fill="none" stroke="{p['border']}" stroke-width="1" />
+</svg>
+"""
 
 
-def render_svg(
+def render_metrics_svg(
     theme: str,
     total_contribs: int,
     current_streak: int,
@@ -242,18 +514,11 @@ def render_svg(
             "bars": ["#0F172A", "#475569", "#64748B", "#94A3B8", "#CBD5E1"],
         }
 
-    # Build monochrome language bar (width 784, starting at x=48)
     bar_x = 48.0
     bar_w = 784.0
     bar_y = 136.0
     bar_h = 6.0
     total_pct = sum(pct for _, pct in langs) or 1.0
-
-    DISPLAY_NAMES = {
-        "Jupyter Notebook": "Jupyter",
-        "Objective-C": "Obj-C",
-        "Visual Basic .NET": "VB.NET",
-    }
 
     bar_rects: list[str] = []
     legend_items: list[str] = []
@@ -305,7 +570,7 @@ def render_svg(
             f'font-size="10" fill="{p["sub"]}">{xml_escape(hint)}</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" width="880" height="268" role="img" aria-label="GitHub engineering metrics for {xml_escape(USERNAME)}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" width="880" height="268" role="img" aria-label="GitHub engineering metrics for {xml_escape(USERNAME)}: {total_contribs:,} contributions, {current_streak}d current streak, {longest_streak}d longest streak, {merged_prs} merged OSS PRs, {open_prs} open OSS PRs across {ext_repos} external repositories.">
   <defs>
     <linearGradient id="spark-fill-{theme}" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="{p['spark_top']}" stop-opacity="{p['spark_top_op']}" />
@@ -322,13 +587,10 @@ def render_svg(
   <g clip-path="url(#card-clip-{theme})">
     <rect width="880" height="268" fill="{p['bg']}" />
 
-    <!-- KPI strip -->
     {''.join(kpi_svg)}
 
-    <!-- Hairline -->
     <line x1="48" y1="114" x2="832" y2="114" stroke="{p['divider']}" stroke-width="1" />
 
-    <!-- Language bar -->
     <text x="48" y="130" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.4" fill="{p['muted']}">LANGUAGES ACROSS PUBLIC REPOS</text>
     <rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="3" fill="{p['track']}" />
     <g clip-path="url(#lang-bar-{theme})">
@@ -336,7 +598,6 @@ def render_svg(
     </g>
     {''.join(legend_items)}
 
-    <!-- 52-week weekly activity sparkline -->
     <text x="48" y="191" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.4" fill="{p['muted']}">WEEKLY CONTRIBUTION CADENCE (52W)</text>
     <text x="832" y="191" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="{p['muted']}">updated {xml_escape(updated_str)} utc</text>
     <line x1="48" y1="240" x2="832" y2="240" stroke="{p['divider']}" stroke-width="1" />
@@ -354,40 +615,121 @@ def render_svg(
 """
 
 
+def build_profile_json(
+    user: dict,
+    total_contribs: int,
+    active_days: int,
+    peak_day: int,
+    current_streak: int,
+    longest_streak: int,
+    prs: dict,
+    langs: list[tuple[str, float]],
+    updated_str: str,
+) -> dict:
+    return {
+        "schema": "https://schema.org/Person",
+        "name": user.get("name") or "Arnav Sagar",
+        "handle": USERNAME,
+        "profile_url": f"https://github.com/{USERNAME}",
+        "bio": user.get("bio") or "",
+        "affiliation": user.get("company") or "Delhi Technological University (DTU)",
+        "location": user.get("location") or "Delhi, India",
+        "email": user.get("email") or "arnavsagar_se24b01_038@dtu.ac.in",
+        "social": [s["url"] for s in (user.get("socialAccounts", {}).get("nodes") or []) if s.get("url")],
+        "updated_utc": updated_str,
+        "metrics": {
+            "contributions_1y": total_contribs,
+            "active_days_1y": active_days,
+            "peak_day_contributions": peak_day,
+            "current_streak_days": current_streak,
+            "longest_streak_days": longest_streak,
+            "external_prs_merged": prs["merged"],
+            "external_prs_open": prs["open"],
+            "external_prs_closed": prs["closed"],
+            "external_repositories_contributed": prs["external_repos"],
+        },
+        "top_languages": [
+            {"language": name, "share_pct": round(pct, 2)} for name, pct in langs
+        ],
+        "open_source_contributions": {
+            "merged_by_repo": prs["merged_by_repo"],
+            "open_by_repo": prs["open_by_repo"],
+            "recent_merged_prs": prs["recent_merged"],
+        },
+        "focus_areas": [
+            "Backend Systems & Distributed Ledgers",
+            "LLM Routing, Gateways & Inference Tooling",
+            "Hybrid RAG & Evaluation Pipelines",
+            "Applied Computer Vision & Edge AI",
+            "Open-Source Software",
+        ],
+    }
+
+
 def main() -> int:
     if not TOKEN:
         print("Error: GITHUB_TOKEN is required", file=sys.stderr)
         return 1
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    profile = graphql(PROFILE_QUERY, {"login": USERNAME})["user"]
-    cal = profile["contributionsCollection"]["contributionCalendar"]
+    user = graphql(PROFILE_QUERY, {"login": USERNAME})["user"]
+    cal = user["contributionsCollection"]["contributionCalendar"]
     total_contribs = int(cal["totalContributions"])
+    weeks = cal["weeks"]
 
-    days = [d for w in cal["weeks"] for d in w["contributionDays"]]
-    weekly = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"]]
+    days = [d for w in weeks for d in w["contributionDays"]]
+    weekly = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in weeks]
+    active_days = sum(1 for d in days if d["contributionCount"] > 0)
+    peak_day = max((d["contributionCount"] for d in days), default=0)
     current_streak, longest_streak = compute_streaks(days)
 
-    merged_prs, open_prs, ext_repos = fetch_external_prs(USERNAME)
-    langs = aggregate_languages(profile["repositories"]["nodes"], top_n=5)
+    prs = fetch_external_prs(USERNAME)
+    langs = aggregate_languages(user["repositories"]["nodes"], top_n=5)
     updated_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     for theme in ("dark", "light"):
-        svg = render_svg(
+        metrics_svg = render_metrics_svg(
             theme=theme,
             total_contribs=total_contribs,
             current_streak=current_streak,
             longest_streak=longest_streak,
-            merged_prs=merged_prs,
-            open_prs=open_prs,
-            ext_repos=ext_repos,
+            merged_prs=prs["merged"],
+            open_prs=prs["open"],
+            ext_repos=prs["external_repos"],
             langs=langs,
             weekly=weekly,
             updated_str=updated_str,
         )
-        out_path = OUT_DIR / f"metrics-{theme}.svg"
-        out_path.write_text(svg, encoding="utf-8")
-        print(f"Wrote {out_path}")
+        m_path = OUT_DIR / f"metrics-{theme}.svg"
+        m_path.write_text(metrics_svg, encoding="utf-8")
+        print(f"Wrote {m_path}")
+
+        contrib_svg = render_contributions_svg(
+            theme=theme,
+            weeks=weeks,
+            total_contribs=total_contribs,
+            current_streak=current_streak,
+            longest_streak=longest_streak,
+            updated_str=updated_str,
+        )
+        c_path = OUT_DIR / f"contributions-{theme}.svg"
+        c_path.write_text(contrib_svg, encoding="utf-8")
+        print(f"Wrote {c_path}")
+
+    profile_json = build_profile_json(
+        user=user,
+        total_contribs=total_contribs,
+        active_days=active_days,
+        peak_day=peak_day,
+        current_streak=current_streak,
+        longest_streak=longest_streak,
+        prs=prs,
+        langs=langs,
+        updated_str=updated_str,
+    )
+    j_path = OUT_DIR / "profile.json"
+    j_path.write_text(json.dumps(profile_json, indent=2), encoding="utf-8")
+    print(f"Wrote {j_path}")
 
     return 0
 
