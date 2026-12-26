@@ -36,7 +36,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-light.svg" />
-    <img alt="GitHub engineering metrics for Arnav Sagar (zibranxo): 715 contributions in the last year, 5-day current streak, 9-day longest streak, 22 merged external OSS pull requests, 14 open pull requests across 18 external repositories, plus language breakdown and 52-week weekly activity sparkline." src="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-dark.svg" width="100%" />
+    <img alt="GitHub engineering metrics for Arnav Sagar (zibranxo): 716 contributions in the last year, 5-day current streak, 9-day longest streak, 22 merged external OSS pull requests, 14 open pull requests across 18 external repositories, plus language breakdown and 52-week weekly activity sparkline." src="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-dark.svg" width="100%" />
   </picture>
 </div>
 <!-- AUTO:METRICS_BLOCK:END -->
@@ -54,7 +54,7 @@
 <!-- AUTO:STATS_CAPTION:START -->
 <p align="center">
   <sub>
-    715 contributions in the last year &nbsp;·&nbsp; 22 merged / 14 open external OSS PRs &nbsp;·&nbsp; 18 external repositories &nbsp;·&nbsp; updated 2026-12-26 &nbsp;·&nbsp; live data in <a href="https://raw.githubusercontent.com/zibranxo/zibranxo/output/profile.json"><code>profile.json</code></a>
+    716 contributions in the last year &nbsp;·&nbsp; 22 merged / 14 open external OSS PRs &nbsp;·&nbsp; 18 external repositories &nbsp;·&nbsp; updated 2026-12-26 &nbsp;·&nbsp; live data in <a href="https://raw.githubusercontent.com/zibranxo/zibranxo/output/profile.json"><code>profile.json</code></a>
   </sub>
 </p>
 <!-- AUTO:STATS_CAPTION:END -->
@@ -144,12 +144,12 @@
 
 | Repository | PRs | Summary |
 | :--- | :---: | :--- |
-| [`lakshaychhaba0001-sys/openbench-ai`](https://github.com/lakshaychhaba0001-sys/openbench-ai/pulls?q=author%3Azibranxo+is%3Amerged) | 9 | Native Google Gemini &amp; Anthropic Messages adapters, wheel dataset packaging, near-duplicate search speedup, token/cost run diffs, JSONL Unicode fix, Hindi dataset, issue forms |
+| [`lakshaychhaba0001-sys/openbench-ai`](https://github.com/lakshaychhaba0001-sys/openbench-ai/pulls?q=author%3Azibranxo+is%3Amerged) | 9 | Native Google Gemini & Anthropic Messages adapters, wheel dataset packaging, near-duplicate search speedup, token/cost run diffs, JSONL Unicode fix, Hindi dataset, issue forms |
 | [`cassandra/home-information`](https://github.com/cassandra/home-information/pulls?q=author%3Azibranxo+is%3Amerged) | 5 | Event dedup across security boundaries, SensorHistory cold-start dedup, antinode lifecycle hooks, touch gesture fix, full-screen camera toggle |
 | [`Brdx47/Ads-Spy`](https://github.com/Brdx47/Ads-Spy/pulls?q=author%3Azibranxo+is%3Amerged) | 4 | Helper APIs (`advertiser_ad_count`, `active_ads`, `ended_ads`), sample dataset, docstring examples |
 | [`EvolvingLMMs-Lab/the-harness`](https://github.com/EvolvingLMMs-Lab/the-harness/pulls?q=author%3Azibranxo+is%3Amerged) | 2 | Added Discord Bot and Telegram Bot channel packages |
-| [`mlflow/mlflow`](https://github.com/mlflow/mlflow/pull/24303) | 1 | Validate trace existence in `link_prompts_to_trace` (fixes `#24067`) |
-| [`selimfirat/pysad`](https://github.com/selimfirat/pysad/pull/1412) | 1 | Input validation for `num_instances`, `num_features`, and `magnitude` |
+| [`mlflow/mlflow`](https://github.com/mlflow/mlflow/pulls?q=author%3Azibranxo+is%3Amerged) | 1 | Validate trace existence in `link_prompts_to_trace` (fixes `#24067`) |
+| [`selimfirat/pysad`](https://github.com/selimfirat/pysad/pulls?q=author%3Azibranxo+is%3Amerged) | 1 | Input validation for `num_instances`, `num_features`, and `magnitude` |
 
 #### Active Pull Requests (In Review)
 
@@ -157,14 +157,15 @@
 | :--- | :---: | :--- |
 | [`BerriAI/litellm`](https://github.com/BerriAI/litellm/pulls?q=author%3Azibranxo+is%3Aopen) | 3 | Configurable router input truncation, `DELETE /v1/videos/{video_id}` proxy route, Redis budget spend eviction |
 | [`exmergo/dex`](https://github.com/exmergo/dex/pulls?q=author%3Azibranxo+is%3Aopen) | 2 | Schedule derivation scaling for deep chains/large schemas, non-BMP round-tripping |
-| [`pytorch/pytorch`](https://github.com/pytorch/pytorch/pull/211015) | 1 | AOTAutograd: preserve forward output subclass `SymInt` slots on mid-trace specialization |
-| [`vllm-project/vllm`](https://github.com/vllm-project/vllm/pull/77636) | 1 | Speculative Decoding: disable `ReplaySSM` for standalone draft models |
-| [`keras-team/keras-hub`](https://github.com/keras-team/keras-hub/pull/3376) | 1 | ViT Hugging Face converter weight prefix handling for unprefixed checkpoints |
-| [`allenai/Olmo-core`](https://github.com/allenai/Olmo-core/pull/1012) | 1 | `DionConfig` / `NorMuonConfig` fixes, 3D+ param flattening, and `Dion3Config` |
-| [`openclaw/openclaw`](https://github.com/openclaw/openclaw/pull/225161) | 1 | Non-blocking chat automation badge updates |
-| [`IFCA-Advanced-Computing/frouros`](https://github.com/IFCA-Advanced-Computing/frouros/pull/404) | 1 | Added Optimistic ADWIN drift detector |
-| [`interviewstreet/hiring-agent`](https://github.com/interviewstreet/hiring-agent/pull/511) | 1 | Impact-weighted OSS evidence engine (GraphQL + REST fallback) |
-| [`wwrechard/pydlm`](https://github.com/wwrechard/pydlm/pull/90) · [`thedatumorg/TSB-AD`](https://github.com/thedatumorg/TSB-AD/pull/100) | 2 | Dynamic-component feature normalization docs &amp; benchmark dataset provenance docs |
+| [`allenai/Olmo-core`](https://github.com/allenai/Olmo-core/pulls?q=author%3Azibranxo+is%3Aopen) | 1 | `DionConfig` / `NorMuonConfig` fixes, 3D+ param flattening, and `Dion3Config` |
+| [`IFCA-Advanced-Computing/frouros`](https://github.com/IFCA-Advanced-Computing/frouros/pulls?q=author%3Azibranxo+is%3Aopen) | 1 | Added Optimistic ADWIN drift detector |
+| [`interviewstreet/hiring-agent`](https://github.com/interviewstreet/hiring-agent/pulls?q=author%3Azibranxo+is%3Aopen) | 1 | Impact-weighted OSS evidence engine (GraphQL + REST fallback) |
+| [`keras-team/keras-hub`](https://github.com/keras-team/keras-hub/pulls?q=author%3Azibranxo+is%3Aopen) | 1 | ViT Hugging Face converter weight prefix handling for unprefixed checkpoints |
+| [`openclaw/openclaw`](https://github.com/openclaw/openclaw/pulls?q=author%3Azibranxo+is%3Aopen) | 1 | Non-blocking chat automation badge updates |
+| [`pytorch/pytorch`](https://github.com/pytorch/pytorch/pulls?q=author%3Azibranxo+is%3Aopen) | 1 | AOTAutograd: preserve forward output subclass `SymInt` slots on mid-trace specialization |
+| [`thedatumorg/TSB-AD`](https://github.com/thedatumorg/TSB-AD/pulls?q=author%3Azibranxo+is%3Aopen) | 1 | Benchmark dataset provenance docs |
+| [`vllm-project/vllm`](https://github.com/vllm-project/vllm/pulls?q=author%3Azibranxo+is%3Aopen) | 1 | Speculative Decoding: disable `ReplaySSM` for standalone draft models |
+| [`wwrechard/pydlm`](https://github.com/wwrechard/pydlm/pulls?q=author%3Azibranxo+is%3Aopen) | 1 | Dynamic-component feature normalization docs |
 <!-- AUTO:OSS_SECTION:END -->
 
 <br />
