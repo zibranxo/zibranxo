@@ -297,14 +297,19 @@ def render_contributions_svg(
             "bg": "#0D1117",
             "border": "#21262D",
             "divider": "#1F242C",
-            "ink": "#E6EDF3",
-            "sub": "#8B949E",
-            "muted": "#6E7681",
-            "levels": ["#161B22", "#2D3748", "#4A5568", "#8B949E", "#E6EDF3"],
-            "empty_stroke": "#1F242C",
+            "ink": "#F0F6FC",
+            "sub": "#9CA8B4",
+            "muted": "#7D8590",
+            # High-contrast monochrome ink & slate — even 1-commit days stand out clearly
+            "levels": ["#161B22", "#526071", "#8391A1", "#BAC4CE", "#F0F6FC"],
+            "empty_stroke": "#21262D",
+            "active_stroke": "#FFFFFF",
+            "active_stroke_op": "0.10",
             "sweep": "#FFFFFF",
-            "sweep_op": "0.11",
-            "pulse": "#E6EDF3",
+            "sweep_op": "0.16",
+            "sweep_edge_op": "0.42",
+            "pulse": "#F0F6FC",
+            "dot": "#CBD5E1",
         }
     else:
         p = {
@@ -312,13 +317,18 @@ def render_contributions_svg(
             "border": "#D0D7DE",
             "divider": "#E6EBF1",
             "ink": "#0F172A",
-            "sub": "#57606A",
-            "muted": "#6E7781",
-            "levels": ["#EBEDF0", "#CBD5E1", "#94A3B8", "#475569", "#0F172A"],
-            "empty_stroke": "#E2E8F0",
+            "sub": "#475569",
+            "muted": "#64748B",
+            # High-contrast light monochrome ink & slate — low days stay crisp and legible
+            "levels": ["#EBEDF0", "#94A3B8", "#64748B", "#334155", "#0F172A"],
+            "empty_stroke": "#D8DEE4",
+            "active_stroke": "#0F172A",
+            "active_stroke_op": "0.08",
             "sweep": "#0F172A",
-            "sweep_op": "0.06",
-            "pulse": "#334155",
+            "sweep_op": "0.09",
+            "sweep_edge_op": "0.24",
+            "pulse": "#0F172A",
+            "dot": "#334155",
         }
 
     # Layout constants (880x206)
@@ -383,23 +393,28 @@ def render_contributions_svg(
             cx = x0 + wi * pitch
             cy = y0 + row * pitch
             fill = p["levels"][lvl]
-            stroke_attr = f' stroke="{p["empty_stroke"]}" stroke-width="0.5"' if lvl == 0 else ""
+            stroke_attr = (
+                f' stroke="{p["empty_stroke"]}" stroke-width="0.6"'
+                if lvl == 0
+                else f' stroke="{p["active_stroke"]}" stroke-opacity="{p["active_stroke_op"]}" stroke-width="0.5"'
+            )
             title = xml_escape(f"{d['date']}: {count} contribution{'s' if count != 1 else ''}")
             cells_svg.append(
                 f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell:.0f}" height="{cell:.0f}" '
                 f'rx="2.5" fill="{fill}"{stroke_attr}><title>{title}</title></rect>'
             )
-            if lvl == 4:
-                peak_candidates.append((count, cx, cy))
+            if lvl >= 3:
+                peak_candidates.append((lvl, count, cx, cy))
 
-    # Animate subtle outer halo on up to 16 peak days (additive only — never hides cells)
-    peak_candidates.sort(key=lambda t: t[0], reverse=True)
-    for idx, (_, cx, cy) in enumerate(peak_candidates[:16]):
-        begin = (idx * 0.45) % 4.5
+    # Animate subtle outer halo on up to 24 high-activity days (additive only — never hides cells)
+    peak_candidates.sort(key=lambda t: (t[0], t[1]), reverse=True)
+    for idx, (lvl, _, cx, cy) in enumerate(peak_candidates[:24]):
+        begin = (idx * 0.35) % 4.2
+        peak_op = "0.62" if lvl == 4 else "0.38"
         halos_svg.append(
             f'<rect x="{cx - 1.5:.1f}" y="{cy - 1.5:.1f}" width="{cell + 3:.0f}" height="{cell + 3:.0f}" '
-            f'rx="3.5" fill="none" stroke="{p["pulse"]}" stroke-width="0.9" opacity="0">'
-            f'<animate attributeName="opacity" values="0;0.48;0" dur="4.5s" '
+            f'rx="3.5" fill="none" stroke="{p["pulse"]}" stroke-width="0.95" opacity="0">'
+            f'<animate attributeName="opacity" values="0;{peak_op};0" dur="4.2s" '
             f'begin="{begin:.2f}s" repeatCount="indefinite" />'
             f'</rect>'
         )
@@ -410,20 +425,26 @@ def render_contributions_svg(
     legend_rects: list[str] = []
     for i, c in enumerate(p["levels"]):
         lx = legend_x + 30.0 + i * 13.0
-        st = f' stroke="{p["empty_stroke"]}" stroke-width="0.5"' if i == 0 else ""
+        st = f' stroke="{p["empty_stroke"]}" stroke-width="0.6"' if i == 0 else ""
         legend_rects.append(
             f'<rect x="{lx:.1f}" y="{legend_y - 8.5:.1f}" width="10" height="10" rx="2" fill="{c}"{st} />'
         )
 
-    sweep_start = x0 - 110.0
-    sweep_end = x0 + grid_w + 20.0
+    sweep_start = x0 - 120.0
+    sweep_end = x0 + grid_w + 24.0
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 206" width="880" height="206" role="img" aria-label="Always-visible contribution calendar for {xml_escape(USERNAME)}: {total_contribs:,} contributions in the last year, {active_days} active days, peak {peak_day} in a day, current streak {current_streak} days, longest streak {longest_streak} days.">
   <defs>
     <linearGradient id="grid-sweep-{theme}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{p['sweep']}" stop-opacity="0" />
-      <stop offset="50%" stop-color="{p['sweep']}" stop-opacity="{p['sweep_op']}" />
+      <stop offset="68%" stop-color="{p['sweep']}" stop-opacity="{p['sweep_op']}" />
+      <stop offset="92%" stop-color="{p['sweep']}" stop-opacity="{p['sweep_edge_op']}" />
       <stop offset="100%" stop-color="{p['sweep']}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="border-sheen-{theme}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{p['pulse']}" stop-opacity="0" />
+      <stop offset="50%" stop-color="{p['pulse']}" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="{p['pulse']}" stop-opacity="0" />
     </linearGradient>
     <clipPath id="grid-clip-{theme}">
       <rect x="{x0 - 2:.1f}" y="{y0 - 2:.1f}" width="{grid_w + 4:.1f}" height="{grid_h + 4:.1f}" rx="4" />
@@ -436,8 +457,20 @@ def render_contributions_svg(
   <g clip-path="url(#contrib-card-{theme})">
     <rect width="880" height="206" fill="{p['bg']}" />
 
-    <!-- Header -->
-    <text x="48" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.4" fill="{p['muted']}">CONTRIBUTION GRID · ALL 52 WEEKS VISIBLE</text>
+    <!-- Subtle animated top edge sheen -->
+    <rect x="-180" y="0" width="180" height="1.5" fill="url(#border-sheen-{theme})">
+      <animate attributeName="x" values="-180;880" dur="8s" repeatCount="indefinite" />
+    </rect>
+
+    <!-- Header with live pulse indicator -->
+    <g transform="translate(52, 26.8)">
+      <circle r="2.5" fill="{p['dot']}" opacity="0.9" />
+      <circle r="2.5" fill="none" stroke="{p['dot']}" stroke-width="0.9">
+        <animate attributeName="r" values="2.5;7.5;7.5" keyTimes="0;0.7;1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.7;0;0" keyTimes="0;0.7;1" dur="2.8s" repeatCount="indefinite" />
+      </circle>
+    </g>
+    <text x="64" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.4" fill="{p['muted']}">CONTRIBUTION GRID · ALL 52 WEEKS VISIBLE</text>
     <text x="832" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="{p['sub']}"><tspan fill="{p['ink']}" font-weight="600">{total_contribs:,}</tspan> contributions  ·  {current_streak}d streak  ·  {longest_streak}d best</text>
 
     <!-- Month & day labels -->
@@ -449,15 +482,15 @@ def render_contributions_svg(
       {''.join(cells_svg)}
     </g>
 
-    <!-- Additive peak-day halo pulse (non-destructive) -->
+    <!-- Additive high-activity halo pulses (non-destructive) -->
     <g>
       {''.join(halos_svg)}
     </g>
 
-    <!-- Additive translucent light sweep (non-destructive) -->
+    <!-- Additive crisp radar light sweep (non-destructive) -->
     <g clip-path="url(#grid-clip-{theme})">
-      <rect x="{sweep_start:.1f}" y="{y0 - 2:.1f}" width="104" height="{grid_h + 4:.1f}" fill="url(#grid-sweep-{theme})">
-        <animate attributeName="x" values="{sweep_start:.1f};{sweep_end:.1f};{sweep_end:.1f}" keyTimes="0;0.72;1" dur="9.5s" repeatCount="indefinite" />
+      <rect x="{sweep_start:.1f}" y="{y0 - 2:.1f}" width="112" height="{grid_h + 4:.1f}" fill="url(#grid-sweep-{theme})">
+        <animate attributeName="x" values="{sweep_start:.1f};{sweep_end:.1f};{sweep_end:.1f}" keyTimes="0;0.76;1" dur="7.6s" repeatCount="indefinite" />
       </rect>
     </g>
 
@@ -466,6 +499,11 @@ def render_contributions_svg(
     <text x="{legend_x + 24.0:.1f}" y="{legend_y:.1f}" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="{p['muted']}">Less</text>
     {''.join(legend_rects)}
     <text x="{legend_x + 99.0:.1f}" y="{legend_y:.1f}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="{p['muted']}">More</text>
+
+    <!-- Subtle animated bottom edge sheen (offset phase) -->
+    <rect x="-180" y="204.5" width="180" height="1.5" fill="url(#border-sheen-{theme})">
+      <animate attributeName="x" values="880;-180" dur="9.5s" repeatCount="indefinite" />
+    </rect>
   </g>
 
   <rect x="0.5" y="0.5" width="879" height="205" rx="10" fill="none" stroke="{p['border']}" stroke-width="1" />
@@ -576,6 +614,11 @@ def render_metrics_svg(
       <stop offset="0%" stop-color="{p['spark_top']}" stop-opacity="{p['spark_top_op']}" />
       <stop offset="100%" stop-color="{p['spark_top']}" stop-opacity="0" />
     </linearGradient>
+    <linearGradient id="bar-sheen-{theme}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{p['ink']}" stop-opacity="0" />
+      <stop offset="50%" stop-color="{p['ink']}" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="{p['ink']}" stop-opacity="0" />
+    </linearGradient>
     <clipPath id="lang-bar-{theme}">
       <rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="3" />
     </clipPath>
@@ -595,6 +638,9 @@ def render_metrics_svg(
     <rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="3" fill="{p['track']}" />
     <g clip-path="url(#lang-bar-{theme})">
       {''.join(bar_rects)}
+      <rect x="{bar_x - 120:.1f}" y="{bar_y:.1f}" width="120" height="{bar_h:.1f}" fill="url(#bar-sheen-{theme})">
+        <animate attributeName="x" values="{bar_x - 120:.1f};{bar_x + bar_w + 20:.1f};{bar_x + bar_w + 20:.1f}" keyTimes="0;0.7;1" dur="6.5s" repeatCount="indefinite" />
+      </rect>
     </g>
     {''.join(legend_items)}
 
@@ -603,6 +649,11 @@ def render_metrics_svg(
     <line x1="48" y1="240" x2="832" y2="240" stroke="{p['divider']}" stroke-width="1" />
     <path d="{area_d}" fill="url(#spark-fill-{theme})" />
     <path d="{line_d}" fill="none" stroke="{p['spark_line']}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <!-- Subtle traveling signal dot riding the 52-week curve -->
+    <circle r="2.2" fill="{p['ink']}" opacity="0.9">
+      <animateMotion dur="7.5s" repeatCount="indefinite" path="{line_d}" />
+      <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.06;0.92;1" dur="7.5s" repeatCount="indefinite" />
+    </circle>
     <circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="2.8" fill="{p['ink']}" />
     <circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="2.8" fill="none" stroke="{p['spark_line']}" stroke-width="1">
       <animate attributeName="r" values="2.8;8;8" keyTimes="0;0.7;1" dur="3s" repeatCount="indefinite" />
