@@ -23,33 +23,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate monochrome contribution snake SVGs
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-snake.svg?color_snake=#0F172A&color_dots=#EBEDF0,#CBD5E1,#94A3B8,#475569,#0F172A
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=#E6EDF3&color_dots=#161B22,#2D333B,#484F58,#8B949E,#E6EDF3
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Generate monochrome metrics SVGs
+      - name: Generate monochrome contribution grid, metrics SVGs, and profile.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USER: ${{ github.repository_owner }}
           OUT_DIR: dist
         run: python3 .github/scripts/generate_metrics.py
 
-      - name: Publish SVGs to output branch
+      - name: Publish generated assets to output branch
         run: |
           cd dist
           git init -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
-          git commit -m "chore: update profile visuals [skip ci]"
+          git commit -m "chore: update profile visuals and profile.json [skip ci]"
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin output
