@@ -36,7 +36,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-light.svg" />
-    <img alt="GitHub engineering metrics for Arnav Sagar (zibranxo): 716 contributions in the last year, 5-day current streak, 9-day longest streak, 22 merged external OSS pull requests, 14 open pull requests across 18 external repositories, plus language breakdown and 52-week weekly activity sparkline." src="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-dark.svg" width="100%" />
+    <img alt="GitHub engineering metrics for Arnav Sagar (zibranxo): 722 contributions in the last year, 6-day current streak, 9-day longest streak, 22 merged external OSS pull requests, 14 open pull requests across 18 external repositories, plus language breakdown and 52-week weekly activity sparkline." src="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-dark.svg" width="100%" />
   </picture>
 </div>
 <!-- AUTO:METRICS_BLOCK:END -->
@@ -54,7 +54,7 @@
 <!-- AUTO:STATS_CAPTION:START -->
 <p align="center">
   <sub>
-    716 contributions in the last year &nbsp;·&nbsp; 22 merged / 14 open external OSS PRs &nbsp;·&nbsp; 18 external repositories &nbsp;·&nbsp; updated 2026-12-26 &nbsp;·&nbsp; live data in <a href="https://raw.githubusercontent.com/zibranxo/zibranxo/output/profile.json"><code>profile.json</code></a>
+    722 contributions in the last year &nbsp;·&nbsp; 22 merged / 14 open external OSS PRs &nbsp;·&nbsp; 18 external repositories &nbsp;·&nbsp; updated 2026-12-27 &nbsp;·&nbsp; live data in <a href="https://raw.githubusercontent.com/zibranxo/zibranxo/output/profile.json"><code>profile.json</code></a>
   </sub>
 </p>
 <!-- AUTO:STATS_CAPTION:END -->
