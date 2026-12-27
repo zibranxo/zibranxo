@@ -1,18 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 12" width="880" height="12" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 14" width="880" height="14" aria-hidden="true">
   <defs>
-    <linearGradient id="sheen-d" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8B949E" stop-opacity="0" />
-      <stop offset="50%" stop-color="#CBD5E1" stop-opacity="0.75" />
-      <stop offset="100%" stop-color="#8B949E" stop-opacity="0" />
+    <linearGradient id="gh-sheen-d" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#238636" stop-opacity="0" />
+      <stop offset="50%" stop-color="#3FB950" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#238636" stop-opacity="0" />
     </linearGradient>
-    <clipPath id="line-d">
-      <rect x="0" y="5" width="880" height="1.5" />
+    <clipPath id="gh-line-d">
+      <rect x="0" y="6" width="880" height="2" />
     </clipPath>
   </defs>
-  <rect x="0" y="5.5" width="880" height="1" fill="#21262D" />
-  <g clip-path="url(#line-d)">
-    <rect x="-140" y="5" width="140" height="1.5" fill="url(#sheen-d)">
-      <animate attributeName="x" values="-140;880" dur="7s" repeatCount="indefinite" />
+  <rect x="0" y="6.5" width="880" height="1" fill="#21262D" />
+  <g clip-path="url(#gh-line-d)">
+    <rect x="-160" y="6" width="160" height="2" fill="url(#gh-sheen-d)">
+      <animate attributeName="x" values="-160;880" dur="7s" repeatCount="indefinite" />
     </rect>
   </g>
+  <!-- Tiny center commit node -->
+  <circle cx="440" cy="7" r="3" fill="#0D1117" stroke="#238636" stroke-width="1.2">
+    <animate attributeName="stroke" values="#238636;#56D364;#238636" dur="4s" repeatCount="indefinite" />
+  </circle>
 </svg>

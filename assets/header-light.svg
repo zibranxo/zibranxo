@@ -1,131 +1,162 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 216" width="880" height="216" role="img" aria-label="Arnav Sagar — zibranxo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 212" width="880" height="212" role="img" aria-label="Arnav Sagar — zibranxo">
   <defs>
-    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="14" cy="14" r="0.85" fill="#64748B" opacity="0.22">
-        <animate attributeName="opacity" values="0.14;0.28;0.14" dur="7s" repeatCount="indefinite" />
-      </circle>
+    <pattern id="gh-dots-l" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.8" fill="#D0D7DE" opacity="0.7" />
     </pattern>
-    <linearGradient id="bg-glow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F1F5F9" stop-opacity="0.7" />
-      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0" />
-      <stop offset="100%" stop-color="#E2E8F0" stop-opacity="0.45" />
+    <linearGradient id="gh-tint-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="70%" stop-color="#DAFBE1" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#9BE9A8" stop-opacity="0.22" />
     </linearGradient>
-    <linearGradient id="sweep" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#64748B" stop-opacity="0" />
-      <stop offset="50%" stop-color="#0F172A" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="#64748B" stop-opacity="0" />
+    <linearGradient id="gh-sweep-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2DA44E" stop-opacity="0" />
+      <stop offset="50%" stop-color="#1A7F37" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#2DA44E" stop-opacity="0" />
     </linearGradient>
-    <clipPath id="frame">
-      <rect x="0.5" y="0.5" width="879" height="215" rx="10" />
+    <clipPath id="gh-frame-l">
+      <rect x="0.5" y="0.5" width="879" height="211" rx="6" />
     </clipPath>
   </defs>
 
-  <g clip-path="url(#frame)">
+  <g clip-path="url(#gh-frame-l)">
     <!-- Canvas -->
-    <rect width="880" height="216" fill="#FFFFFF" />
-    <rect width="880" height="216" fill="url(#bg-glow)" />
-    <rect width="880" height="216" fill="url(#dots)" />
+    <rect width="880" height="212" fill="#FFFFFF" />
+    <rect y="34" width="880" height="178" fill="url(#gh-dots-l)" />
+    <rect y="34" width="880" height="178" fill="url(#gh-tint-l)" />
 
-    <!-- Subtle editorial corner registration ticks -->
-    <g stroke="#94A3B8" stroke-width="1" fill="none" opacity="0.8">
-      <path d="M18 28 V18 H28" />
-      <path d="M852 18 H862 V28" />
-      <path d="M18 188 V198 H28" />
-      <path d="M852 198 H862 V188" />
+    <!-- Subtle corner ambient contribution twinkle dots -->
+    <g>
+      <rect x="596" y="54" width="8" height="8" rx="2" fill="#9BE9A8" opacity="0.65">
+        <animate attributeName="opacity" values="0.45;0.95;0.45" dur="5.2s" repeatCount="indefinite" />
+      </rect>
+      <rect x="608" y="54" width="8" height="8" rx="2" fill="#EBEDF0" stroke="#D8DEE4" stroke-width="0.6" />
+      <rect x="596" y="66" width="8" height="8" rx="2" fill="#40C463" opacity="0.45">
+        <animate attributeName="opacity" values="0.3;0.75;0.3" dur="6.4s" begin="1.1s" repeatCount="indefinite" />
+      </rect>
+      <rect x="836" y="168" width="8" height="8" rx="2" fill="#9BE9A8" opacity="0.65">
+        <animate attributeName="opacity" values="0.35;0.85;0.35" dur="4.8s" begin="0.7s" repeatCount="indefinite" />
+      </rect>
+      <rect x="848" y="168" width="8" height="8" rx="2" fill="#30A14E" opacity="0.55">
+        <animate attributeName="opacity" values="0.3;0.85;0.3" dur="5.8s" begin="2.1s" repeatCount="indefinite" />
+      </rect>
+      <rect x="848" y="180" width="8" height="8" rx="2" fill="#40C463" opacity="0.45" />
     </g>
 
-    <!-- Bottom hairline shimmer -->
-    <rect x="-180" y="214" width="180" height="1.5" fill="url(#sweep)">
-      <animate attributeName="x" values="-180;880" dur="8s" repeatCount="indefinite" />
-    </rect>
+    <!-- GitHub native chrome bar -->
+    <rect width="880" height="34" fill="#F6F8FA" />
+    <line x1="0" y1="34" x2="880" y2="34" stroke="#D0D7DE" stroke-width="1" />
 
-    <!-- Left typographic block -->
-    <text x="48" y="56" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" letter-spacing="2.4" fill="#57606A">
-      @ZIBRANXO  ·  DELHI, IN  ·  28.61°N 77.21°E
+    <!-- File breadcrumb -->
+    <g transform="translate(20, 11)" fill="none" stroke="#656D76" stroke-width="1.25">
+      <rect x="0" y="0" width="11" height="13" rx="1.5" />
+      <line x1="3" y1="4.5" x2="8" y2="4.5" />
+      <line x1="3" y1="7.5" x2="8" y2="7.5" />
+      <line x1="3" y1="10.2" x2="6" y2="10.2" />
+    </g>
+    <text x="38" y="21.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#656D76">
+      zibranxo <tspan fill="#AFB8C1">/</tspan> <tspan fill="#1F2328" font-weight="600">README.md</tspan>
     </text>
 
-    <text x="48" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="600" letter-spacing="-1.1" fill="#0F172A">
+    <!-- Right chrome branch badge -->
+    <g transform="translate(756, 8)">
+      <rect width="104" height="18" rx="9" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1" />
+      <circle cx="11" cy="9" r="2.6" fill="#1A7F37" />
+      <circle cx="11" cy="9" r="2.6" fill="none" stroke="#1A7F37" stroke-width="0.9">
+        <animate attributeName="r" values="2.6;6.5;6.5" keyTimes="0;0.7;1" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.7;0;0" keyTimes="0;0.7;1" dur="2.8s" repeatCount="indefinite" />
+      </circle>
+      <text x="20" y="12.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#656D76">main · <tspan fill="#1A7F37">live</tspan></text>
+    </g>
+
+    <!-- Left typography block -->
+    <text x="36" y="76" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" letter-spacing="1.6" fill="#656D76">
+      @ZIBRANXO · DELHI, IN · 28.61°N 77.21°E
+    </text>
+
+    <text x="36" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="38" font-weight="600" letter-spacing="-0.8" fill="#1F2328">
       Arnav Sagar
     </text>
 
-    <!-- Hairline rule -->
-    <line x1="48" y1="124" x2="96" y2="124" stroke="#64748B" stroke-width="1.25">
-      <animate attributeName="x2" values="76;112;76" dur="6s" repeatCount="indefinite" />
-    </line>
+    <!-- Animated GitHub-green accent rule -->
+    <rect x="36" y="133" width="44" height="2.5" rx="1.25" fill="#1F883D">
+      <animate attributeName="width" values="36;64;36" dur="5.6s" repeatCount="indefinite" />
+    </rect>
+    <rect x="36" y="133" width="16" height="2.5" rx="1.25" fill="#40C463" opacity="0.85">
+      <animate attributeName="x" values="36;68;36" dur="5.6s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.25;0.9;0.25" dur="5.6s" repeatCount="indefinite" />
+    </rect>
 
-    <!-- Rotating focus lines (16s cycle, 4s each) -->
-    <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13.5" fill="#475569">
+    <!-- Rotating focus lines -->
+    <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#57606A">
       <g opacity="0">
-        <text x="48" y="156">backend systems, ledgers &amp; fault-tolerant apis</text>
+        <text x="36" y="164">backend systems, ledgers &amp; fault-tolerant apis</text>
         <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.04;0.21;0.25;1" dur="16s" begin="0s" repeatCount="indefinite" />
         <animateTransform attributeName="transform" type="translate" values="0 5;0 0;0 0;0 -4;0 -4" keyTimes="0;0.04;0.21;0.25;1" dur="16s" begin="0s" repeatCount="indefinite" />
       </g>
       <g opacity="0">
-        <text x="48" y="156">llm gateways, hybrid rag &amp; inference tooling</text>
+        <text x="36" y="164">llm gateways, hybrid rag &amp; inference tooling</text>
         <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.25;0.29;0.46;0.50;1" dur="16s" begin="0s" repeatCount="indefinite" />
         <animateTransform attributeName="transform" type="translate" values="0 5;0 5;0 0;0 0;0 -4;0 -4" keyTimes="0;0.25;0.29;0.46;0.50;1" dur="16s" begin="0s" repeatCount="indefinite" />
       </g>
       <g opacity="0">
-        <text x="48" y="156">open-source contributor · backend, ml &amp; tooling</text>
+        <text x="36" y="164">open-source contributor · backend, ml &amp; tooling</text>
         <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.50;0.54;0.71;0.75;1" dur="16s" begin="0s" repeatCount="indefinite" />
         <animateTransform attributeName="transform" type="translate" values="0 5;0 5;0 0;0 0;0 -4;0 -4" keyTimes="0;0.50;0.54;0.71;0.75;1" dur="16s" begin="0s" repeatCount="indefinite" />
       </g>
       <g opacity="0">
-        <text x="48" y="156">b.tech software engineering @ dtu delhi</text>
+        <text x="36" y="164">b.tech software engineering @ dtu delhi</text>
         <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.75;0.79;0.96;1" dur="16s" begin="0s" repeatCount="indefinite" />
         <animateTransform attributeName="transform" type="translate" values="0 5;0 5;0 0;0 0;0 -4" keyTimes="0;0.75;0.79;0.96;1" dur="16s" begin="0s" repeatCount="indefinite" />
       </g>
     </g>
 
-    <!-- Status indicator -->
-    <g transform="translate(52, 184)">
-      <circle r="3" fill="#0F172A" opacity="0.85" />
-      <circle r="3" fill="none" stroke="#475569" stroke-width="1">
-        <animate attributeName="r" values="3;9;9" keyTimes="0;0.7;1" dur="3.2s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.6;0;0" keyTimes="0;0.7;1" dur="3.2s" repeatCount="indefinite" />
+    <!-- Status pill -->
+    <g transform="translate(36, 179)">
+      <rect width="194" height="19" rx="9.5" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.9" />
+      <circle cx="11" cy="9.5" r="2.5" fill="#1A7F37" />
+      <text x="20" y="12.7" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#57606A">focusing · backend / llm / oss</text>
+    </g>
+
+    <!-- Right creative element: Animated Git Branch / Merge DAG framing "73" -->
+    <g transform="translate(616, 62)">
+      <rect x="0" y="0" width="228" height="118" rx="6" fill="#F6F8FA" fill-opacity="0.85" stroke="#D8DEE4" stroke-width="1" />
+
+      <line x1="22" y1="30" x2="206" y2="30" stroke="#1F883D" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M 46 30 C 66 30, 66 64, 88 64 L 146 64 C 166 64, 166 30, 186 30" fill="none" stroke="#8C959F" stroke-width="1.5" />
+      <path d="M 68 64 C 84 64, 84 94, 102 94 L 138 94 C 154 94, 154 64, 170 64" fill="none" stroke="#D0D7DE" stroke-width="1.25" />
+
+      <circle r="3" fill="#216E39">
+        <animateMotion dur="5.2s" repeatCount="indefinite" path="M 22 30 L 206 30" />
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="5.2s" repeatCount="indefinite" />
       </circle>
-      <text x="12" y="3.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#57606A" letter-spacing="0.4">
-        focusing  /  backend · llm · oss
-      </text>
+      <circle r="2.6" fill="#30A14E">
+        <animateMotion dur="6.4s" begin="1.1s" repeatCount="indefinite" path="M 46 30 C 66 30, 66 64, 88 64 L 146 64 C 166 64, 166 30, 186 30" />
+        <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.1;0.88;1" dur="6.4s" begin="1.1s" repeatCount="indefinite" />
+      </circle>
+
+      <circle cx="28" cy="30" r="3.8" fill="#FFFFFF" stroke="#1A7F37" stroke-width="1.6" />
+      <circle cx="96" cy="30" r="3.8" fill="#FFFFFF" stroke="#1A7F37" stroke-width="1.6" />
+      <circle cx="148" cy="30" r="3.8" fill="#FFFFFF" stroke="#30A14E" stroke-width="1.6" />
+      <circle cx="186" cy="30" r="4.5" fill="#1F883D" stroke="#40C463" stroke-width="1.5">
+        <animate attributeName="r" values="4.2;5.3;4.2" dur="3.4s" repeatCount="indefinite" />
+      </circle>
+
+      <circle cx="94" cy="64" r="3.2" fill="#FFFFFF" stroke="#30A14E" stroke-width="1.4" />
+      <circle cx="122" cy="64" r="3.2" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.4" />
+      <circle cx="146" cy="64" r="3.2" fill="#FFFFFF" stroke="#30A14E" stroke-width="1.4" />
+      <circle cx="118" cy="94" r="2.8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.3" />
+
+      <text x="14" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" fill="#656D76">main</text>
+      <text x="214" y="18" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" fill="#1A7F37">merged</text>
+      <rect x="172" y="83" width="42" height="18" rx="4" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1" />
+      <text x="193" y="95.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.8" fill="#57606A">73</text>
     </g>
 
-    <!-- Right minimalist orbital instrument -->
-    <g transform="translate(744, 108)">
-      <!-- Static crosshairs -->
-      <g stroke="#E2E8F0" stroke-width="1">
-        <line x1="-82" y1="0" x2="82" y2="0" />
-        <line x1="0" y1="-82" x2="0" y2="82" />
-      </g>
-
-      <!-- Outer dashed ring (slow CW) -->
-      <g>
-        <circle r="68" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 6" />
-        <circle cx="68" cy="0" r="2.2" fill="#475569" />
-        <circle cx="-68" cy="0" r="1.6" fill="#94A3B8" />
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="52s" repeatCount="indefinite" />
-      </g>
-
-      <!-- Middle partial arc (slow CCW) -->
-      <g>
-        <circle r="50" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="95 220" stroke-linecap="round" />
-        <circle r="50" fill="none" stroke="#E2E8F0" stroke-width="0.75" />
-        <circle cx="0" cy="-50" r="2.4" fill="#0F172A" />
-        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="36s" repeatCount="indefinite" />
-      </g>
-
-      <!-- Inner rotated square / diamond (very slow CW) -->
-      <g>
-        <rect x="-24" y="-24" width="48" height="48" fill="none" stroke="#CBD5E1" stroke-width="0.9" rx="2" />
-        <animateTransform attributeName="transform" type="rotate" from="45" to="405" dur="64s" repeatCount="indefinite" />
-      </g>
-
-      <!-- Subtle signature numeral -->
-      <text x="0" y="5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="14" letter-spacing="1.5" fill="#334155">
-        73
-      </text>
-    </g>
+    <!-- Bottom GitHub-green sheen sweep -->
+    <rect x="-180" y="210" width="180" height="2" fill="url(#gh-sweep-l)">
+      <animate attributeName="x" values="-180;880" dur="7.5s" repeatCount="indefinite" />
+    </rect>
   </g>
 
-  <!-- Crisp border -->
-  <rect x="0.5" y="0.5" width="879" height="215" rx="10" fill="none" stroke="#D0D7DE" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="879" height="211" rx="6" fill="none" stroke="#D0D7DE" stroke-width="1" />
 </svg>
