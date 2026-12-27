@@ -389,7 +389,7 @@ def render_metrics_svg(
     kpis = [
         ("CONTRIBUTIONS · 1Y", f"{total_contribs:,}", "public & calendar"),
         ("STREAK · CUR / MAX", f"{current_streak}d / {longest_streak}d", "consecutive days"),
-        ("OSS PRS · MERGED", f"{merged_prs}", f"{open_prs} open in review"),
+        ("OSS PRS · MERGED", f"{merged_prs}", "upstream merged"),
         ("EXTERNAL REPOS", f"{ext_repos}", "upstream codebases"),
     ]
 
@@ -411,7 +411,7 @@ def render_metrics_svg(
             f'font-size="10" fill="{p["sub"]}">{xml_escape(hint)}</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 296" width="880" height="296" role="img" aria-label="GitHub engineering metrics for {xml_escape(USERNAME)}: {total_contribs:,} contributions, {current_streak}d current streak, {longest_streak}d longest streak, {merged_prs} merged OSS PRs, {open_prs} open OSS PRs across {ext_repos} external repositories.">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 296" width="880" height="296" role="img" aria-label="GitHub engineering metrics for {xml_escape(USERNAME)}: {total_contribs:,} contributions, {current_streak}d current streak, {longest_streak}d longest streak, {merged_prs} merged OSS PRs across {ext_repos} external repositories.">
   <defs>
     <linearGradient id="spark-fill-{theme}" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="{p['spark_top']}" stop-opacity="{p['spark_top_op']}" />
@@ -628,13 +628,15 @@ def update_readme(
     original = readme_path.read_text(encoding="utf-8")
     updated = original
 
-    all_active_repos = set(prs["merged_by_repo"]) | set(prs["open_by_repo"])
-    notable = [r for r in NOTABLE_REPOS if r in all_active_repos]
+    all_merged_repos = set(prs["merged_by_repo"])
+    notable = [r for r in NOTABLE_REPOS if r in all_merged_repos]
+    if not notable:
+        notable = sorted(all_merged_repos, key=lambda r: -prs["merged_by_repo"][r])[:5]
     notable_str = ", ".join(f"`{r}`" for r in notable) if notable else "multiple upstream codebases"
 
     oss_bullet = (
-        f"- **Open-source footprint:** **{prs['merged']} merged PRs** and "
-        f"**{prs['open']} open PRs** across **{prs['external_repos']} external repositories**"
+        f"- **Open-source footprint:** **{prs['merged']} merged PRs** across "
+        f"**{len(all_merged_repos)} external repositories**"
         f" (including {notable_str})"
     )
     updated = replace_marker(updated, "OSS_BULLET", oss_bullet)
@@ -643,8 +645,7 @@ def update_readme(
         f"GitHub engineering metrics for Arnav Sagar ({USERNAME}): "
         f"{total_contribs:,} contributions in the last year, "
         f"{current_streak}-day current streak, {longest_streak}-day longest streak, "
-        f"{prs['merged']} merged external OSS pull requests, "
-        f"{prs['open']} open pull requests across {prs['external_repos']} external repositories, "
+        f"{prs['merged']} merged external OSS pull requests across {prs['external_repos']} external repositories, "
         f"plus language breakdown and 52-week weekly activity sparkline."
     )
     metrics_block = (
@@ -658,30 +659,14 @@ def update_readme(
     )
     updated = replace_marker(updated, "METRICS_BLOCK", metrics_block)
 
-    stats_caption = (
-        f'<p align="center">\n'
-        f'  <sub>\n'
-        f'    {total_contribs:,} contributions in the last year &nbsp;·&nbsp; '
-        f'{prs["merged"]} merged / {prs["open"]} open external OSS PRs &nbsp;·&nbsp; '
-        f'{prs["external_repos"]} external repositories &nbsp;·&nbsp; '
-        f'updated {updated_str} &nbsp;·&nbsp; '
-        f'live data in <a href="https://raw.githubusercontent.com/{USERNAME}/{USERNAME}/output/profile.json"><code>profile.json</code></a>\n'
-        f'  </sub>\n'
-        f'</p>'
-    )
-    updated = replace_marker(updated, "STATS_CAPTION", stats_caption)
-
-    total_prs = prs["merged"] + prs["open"] + prs["closed"]
     merged_table = build_oss_table(prs["merged_by_repo"], prs.get("titles_merged", {}), "is%3Amerged")
-    open_table = build_oss_table(prs["open_by_repo"], prs.get("titles_open", {}), "is%3Aopen")
+    merged_repo_count = len(prs["merged_by_repo"])
     oss_section = (
-        f"**{prs['merged']} merged PRs** and **{prs['open']} open PRs** across "
-        f"**{prs['external_repos']} external repositories** "
-        f"({total_prs} total pull requests, excluding forks/personal repos).\n\n"
-        f"#### Merged Contributions\n\n"
+        f"<details>\n"
+        f"  <summary><strong>open source</strong> &nbsp;<sub>·&nbsp; "
+        f"{prs['merged']} merged PRs across {merged_repo_count} external repositories</sub></summary>\n\n"
         f"{merged_table}\n\n"
-        f"#### Active Pull Requests (In Review)\n\n"
-        f"{open_table}"
+        f"</details>"
     )
     updated = replace_marker(updated, "OSS_SECTION", oss_section)
 
