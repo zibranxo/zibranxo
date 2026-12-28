@@ -21,7 +21,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-light.svg" />
-    <img alt="GitHub engineering metrics for Arnav Sagar (zibranxo): 723 contributions in the last year, 6-day current streak, 9-day longest streak, 23 merged external OSS pull requests across 18 external repositories, plus language breakdown and 52-week weekly activity sparkline." src="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-dark.svg" width="100%" />
+    <img alt="GitHub engineering metrics for Arnav Sagar (zibranxo): 727 contributions in the last year, 7-day current streak, 9-day longest streak, 23 merged external OSS pull requests across 18 external repositories, plus language breakdown and 52-week weekly activity sparkline." src="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-dark.svg" width="100%" />
   </picture>
 </div>
 <!-- AUTO:METRICS_BLOCK:END -->
