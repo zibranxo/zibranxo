@@ -2,12 +2,12 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" />
-    <img alt="Arnav Sagar (zibranxo) — Software Engineering student at Delhi Technological University (DTU), Delhi, India. Focus: backend systems, LLM infrastructure, hybrid RAG, and open-source software." src="./assets/header-dark.svg" width="100%" />
+    <img alt="Arnav Sagar (zibranxo) — Software Engineering student at Delhi Technological University (DTU), Delhi, India. Focus: backend systems, Deep Learning, LLM infrastructure, hybrid RAG, and open-source software." src="./assets/header-dark.svg" width="100%" />
   </picture>
 </div>
 
 <p align="center">
-  <strong>Arnav Sagar</strong> (<code>@zibranxo</code>) &nbsp;·&nbsp; Backend Systems, LLM Infrastructure &amp; OSS &nbsp;·&nbsp; Delhi, India<br />
+  <strong><a href="https://arnavsagar.pages.dev">Arnav Sagar</a></strong> &nbsp;·&nbsp; Backend Systems, Deep Learning, LLM &amp; OSS &nbsp<br />
   <sub>
     <a href="mailto:arnavsagar_se24b01_038@dtu.ac.in">email</a> &nbsp;·&nbsp;
     <a href="https://linkedin.com/in/arnvsr">linkedin</a> &nbsp;·&nbsp;
@@ -27,7 +27,7 @@
 <!-- AUTO:METRICS_BLOCK:END -->
 
 <details>
-  <summary><strong>about</strong> &nbsp;<sub>·&nbsp; DTU Software Engineering · 5G Lab · focus areas</sub></summary>
+  <summary><strong>about</strong> &nbsp;<sub></sub></summary>
 
 - **Education:** B.Tech in Software Engineering, **Delhi Technological University (DTU)**, Delhi, India
 - **Research:** Former Summer Research Intern, **5G Lab, DTU** (real-time edge computer vision & quantized inference over simulated 5G URLLC)
@@ -39,7 +39,7 @@
 </details>
 
 <details>
-  <summary><strong>selected work</strong> &nbsp;<sub>·&nbsp; 6 featured projects · 5 additional repositories</sub></summary>
+  <summary><strong>selected work</strong> &nbsp;<sub></sub></summary>
 
   <table>
     <tr>
@@ -90,7 +90,7 @@
 
 <!-- AUTO:OSS_SECTION:START -->
 <details>
-  <summary><strong>open source</strong> &nbsp;<sub>·&nbsp; 25 merged PRs across 8 external repositories</sub></summary>
+  <summary><strong>open source</strong> &nbsp;<sub></sub></summary>
 
 | Repository | PRs | Summary |
 | :--- | :---: | :--- |
