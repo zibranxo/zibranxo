@@ -21,7 +21,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-light.svg" />
-    <img alt="GitHub engineering metrics for Arnav Sagar (zibranxo): 758 contributions in the last year, 9-day current streak, 9-day longest streak, 26 merged external OSS pull requests across 21 external repositories, plus language breakdown and 52-week weekly activity sparkline." src="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-dark.svg" width="100%" />
+    <img alt="GitHub engineering metrics for Arnav Sagar (zibranxo): 759 contributions in the last year, 0-day current streak, 9-day longest streak, 27 merged external OSS pull requests across 21 external repositories, plus language breakdown and 52-week weekly activity sparkline." src="https://raw.githubusercontent.com/zibranxo/zibranxo/output/metrics-dark.svg" width="100%" />
   </picture>
 </div>
 <!-- AUTO:METRICS_BLOCK:END -->
@@ -33,7 +33,7 @@
 - **Research:** Former Summer Research Intern, **5G Lab, DTU** (real-time edge computer vision & quantized inference over simulated 5G URLLC)
 - **Focus:** Fault-tolerant backend systems, distributed ledgers, multi-provider LLM gateways, hybrid RAG & evaluation pipelines, and upstream open-source engineering
 <!-- AUTO:OSS_BULLET:START -->
-- **Open-source footprint:** **26 merged PRs** across **8 external repositories** (including `mlflow/mlflow`, `EvolvingLMMs-Lab/the-harness`)
+- **Open-source footprint:** **27 merged PRs** across **8 external repositories** (including `mlflow/mlflow`, `EvolvingLMMs-Lab/the-harness`)
 <!-- AUTO:OSS_BULLET:END -->
 
 </details>
@@ -90,14 +90,14 @@
 
 <!-- AUTO:OSS_SECTION:START -->
 <details>
-  <summary><strong>open source</strong> &nbsp;<sub>·&nbsp; 26 merged PRs across 8 external repositories</sub></summary>
+  <summary><strong>open source</strong> &nbsp;<sub>·&nbsp; 27 merged PRs across 8 external repositories</sub></summary>
 
 | Repository | PRs | Summary |
 | :--- | :---: | :--- |
 | [`lakshaychhaba0001-sys/openbench-ai`](https://github.com/lakshaychhaba0001-sys/openbench-ai/pulls?q=author%3Azibranxo+is%3Amerged) | 9 | Native Google Gemini & Anthropic Messages adapters, wheel dataset packaging, near-duplicate search speedup, token/cost run diffs, JSONL Unicode fix, Hindi dataset, issue forms |
 | [`cassandra/home-information`](https://github.com/cassandra/home-information/pulls?q=author%3Azibranxo+is%3Amerged) | 5 | Event dedup across security boundaries, SensorHistory cold-start dedup, antinode lifecycle hooks, touch gesture fix, full-screen camera toggle |
+| [`Anonymous-Ekansh/Orphic`](https://github.com/Anonymous-Ekansh/Orphic/pulls?q=author%3Azibranxo+is%3Amerged) | 4 | Unify Home, Mood and For you recommendation signals; feat(recsys): Phase 3 — taste clusters, calibrated MMR, bandits, Daily Mixes & explanations |
 | [`Brdx47/Ads-Spy`](https://github.com/Brdx47/Ads-Spy/pulls?q=author%3Azibranxo+is%3Amerged) | 4 | Helper APIs (`advertiser_ad_count`, `active_ads`, `ended_ads`), sample dataset, docstring examples |
-| [`Anonymous-Ekansh/Orphic`](https://github.com/Anonymous-Ekansh/Orphic/pulls?q=author%3Azibranxo+is%3Amerged) | 3 | feat(recsys): Phase 3 — taste clusters, calibrated MMR, bandits, Daily Mixes & explanations; feat(recsys): Phase 2 — multi-graph discovery, consens... |
 | [`EvolvingLMMs-Lab/the-harness`](https://github.com/EvolvingLMMs-Lab/the-harness/pulls?q=author%3Azibranxo+is%3Amerged) | 2 | Added Discord Bot and Telegram Bot channel packages |
 | [`exmergo/dex`](https://github.com/exmergo/dex/pulls?q=author%3Azibranxo+is%3Amerged) | 1 | Schedule derivation scaling for deep chains/large schemas, non-BMP round-tripping |
 | [`mlflow/mlflow`](https://github.com/mlflow/mlflow/pulls?q=author%3Azibranxo+is%3Amerged) | 1 | Validate trace existence in `link_prompts_to_trace` (fixes `#24067`) |
