@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 296" width="880" height="296" role="img" aria-label="GitHub engineering metrics for zibranxo: 759 contributions, 0d current streak, 9d longest streak, 27 merged OSS PRs across 21 external repositories.">
+  <defs>
+    <linearGradient id="spark-fill-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2EA043" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#2EA043" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="bar-sheen-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="lang-bar-dark">
+      <rect x="32.0" y="160.0" width="816.0" height="8.0" rx="4" />
+    </clipPath>
+    <clipPath id="card-clip-dark">
+      <rect x="0.5" y="0.5" width="879" height="295" rx="6" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card-clip-dark)">
+    <rect width="880" height="296" fill="#0D1117" />
+
+    <!-- GitHub native chrome bar -->
+    <rect width="880" height="34" fill="#161B22" />
+    <line x1="0" y1="34" x2="880" y2="34" stroke="#30363D" stroke-width="1" />
+    <circle cx="24" cy="17" r="3" fill="#3FB950" />
+    <text x="35" y="21" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#848D97">
+      <tspan fill="#E6EDF3" font-weight="600">overview</tspan> · engineering metrics
+    </text>
+    <text x="854" y="21" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#7D8590">updated 2027-01-02 utc</text>
+
+    <g transform="translate(32, 58)"><g stroke="#3FB950" stroke-width="1.4" fill="none"><line x1="0" y1="4" x2="12" y2="4"/><circle cx="6" cy="4" r="2.6" fill="#0D1117"/></g></g><text x="49" y="66" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.2" fill="#7D8590">CONTRIBUTIONS · 1Y</text><text x="32" y="99" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="-0.6" fill="#E6EDF3">759</text><text x="32" y="117" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#848D97">public &amp; calendar</text><line x1="220" y1="52" x2="220" y2="120" stroke="#21262D" stroke-width="1" /><g transform="translate(236, 58)"><path d="M0 5 L3 5 L5 1 L7 8 L9 5 L12 5" fill="none" stroke="#3FB950" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><text x="253" y="66" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.2" fill="#7D8590">STREAK · CUR / MAX</text><text x="236" y="99" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="-0.6" fill="#E6EDF3">0d / 9d</text><text x="236" y="117" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#848D97">consecutive days</text><line x1="424" y1="52" x2="424" y2="120" stroke="#21262D" stroke-width="1" /><g transform="translate(440, 58)"><g stroke="#A371F7" stroke-width="1.35" fill="none"><line x1="2.5" y1="2" x2="2.5" y2="8"/><circle cx="2.5" cy="1.8" r="1.4" fill="#0D1117"/><circle cx="2.5" cy="8.2" r="1.4" fill="#0D1117"/><circle cx="9.2" cy="7" r="1.4" fill="#0D1117"/><path d="M2.5 3.2 C5.5 3.2, 6 7, 7.8 7"/></g></g><text x="457" y="66" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.2" fill="#7D8590">OSS PRS · MERGED</text><text x="440" y="99" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="-0.6" fill="#E6EDF3">27</text><text x="440" y="117" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#848D97">upstream merged</text><line x1="628" y1="52" x2="628" y2="120" stroke="#21262D" stroke-width="1" /><g transform="translate(644, 58)"><g stroke="#7D8590" stroke-width="1.35" fill="none"><rect x="1.5" y="0.5" width="8.5" height="9" rx="1.5"/><line x1="1.5" y1="7" x2="10" y2="7"/></g></g><text x="661" y="66" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.2" fill="#7D8590">EXTERNAL REPOS</text><text x="644" y="99" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="-0.6" fill="#E6EDF3">21</text><text x="644" y="117" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#848D97">upstream codebases</text>
+
+    <line x1="32" y1="136" x2="848" y2="136" stroke="#21262D" stroke-width="1" />
+
+    <!-- Authentic GitHub Linguist language bar -->
+    <text x="32" y="153" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.2" fill="#7D8590">LANGUAGES ACROSS PUBLIC REPOS</text>
+    <rect x="32.0" y="160.0" width="816.0" height="8.0" rx="4" fill="#21262D" />
+    <g clip-path="url(#lang-bar-dark)">
+      <rect x="32.0" y="160.0" width="454.6" height="8.0" fill="#3572A5" /><rect x="486.6" y="160.0" width="112.0" height="8.0" fill="#3178C6" /><rect x="598.6" y="160.0" width="102.7" height="8.0" fill="#DA5B0B" /><rect x="701.3" y="160.0" width="93.3" height="8.0" fill="#E34C26" /><rect x="794.7" y="160.0" width="53.3" height="8.0" fill="#F1E05A" />
+      <rect x="-108.0" y="160.0" width="140" height="8.0" fill="url(#bar-sheen-dark)">
+        <animate attributeName="x" values="-108.0;868.0;868.0" keyTimes="0;0.7;1" dur="6.8s" repeatCount="indefinite" />
+      </rect>
+    </g>
+    <g transform="translate(32, 186)"><circle cx="4" cy="-3.5" r="4" fill="#3572A5" /><text x="14" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#E6EDF3">Python <tspan font-weight="400" fill="#7D8590">50.3%</tspan></text></g><g transform="translate(196, 186)"><circle cx="4" cy="-3.5" r="4" fill="#3178C6" /><text x="14" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#E6EDF3">TypeScript <tspan font-weight="400" fill="#7D8590">12.4%</tspan></text></g><g transform="translate(360, 186)"><circle cx="4" cy="-3.5" r="4" fill="#DA5B0B" /><text x="14" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#E6EDF3">Jupyter <tspan font-weight="400" fill="#7D8590">11.4%</tspan></text></g><g transform="translate(524, 186)"><circle cx="4" cy="-3.5" r="4" fill="#E34C26" /><text x="14" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#E6EDF3">HTML <tspan font-weight="400" fill="#7D8590">10.3%</tspan></text></g><g transform="translate(688, 186)"><circle cx="4" cy="-3.5" r="4" fill="#F1E05A" /><text x="14" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#E6EDF3">JavaScript <tspan font-weight="400" fill="#7D8590">5.9%</tspan></text></g>
+
+    <!-- GitHub-green 52W sparkline -->
+    <text x="32" y="216" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.2" fill="#7D8590">WEEKLY CONTRIBUTION CADENCE (52W)</text>
+    <line x1="32" y1="268" x2="848" y2="268" stroke="#21262D" stroke-width="1" />
+    <path d="M 32.0 261.8 L 47.7 267.6 L 63.4 265.2 L 79.1 266.5 L 94.8 267.1 L 110.5 266.1 L 126.2 268.0 L 141.8 268.0 L 157.5 268.0 L 173.2 268.0 L 188.9 267.6 L 204.6 268.0 L 220.3 267.1 L 236.0 268.0 L 251.7 268.0 L 267.4 268.0 L 283.1 267.4 L 298.8 265.4 L 314.5 267.4 L 330.2 268.0 L 345.8 268.0 L 361.5 266.5 L 377.2 266.3 L 392.9 266.5 L 408.6 263.3 L 424.3 265.2 L 440.0 266.1 L 455.7 251.9 L 471.4 259.4 L 487.1 266.1 L 502.8 267.1 L 518.5 267.8 L 534.2 267.8 L 549.8 267.8 L 565.5 257.7 L 581.2 268.0 L 596.9 268.0 L 612.6 268.0 L 628.3 267.6 L 644.0 268.0 L 659.7 268.0 L 675.4 268.0 L 691.1 268.0 L 706.8 267.4 L 722.5 268.0 L 738.2 268.0 L 753.8 267.6 L 769.5 268.0 L 785.2 256.6 L 800.9 250.8 L 816.6 255.7 L 832.3 228.0 L 848.0 258.8 L 848.0 268.0 L 32.0 268.0 Z" fill="url(#spark-fill-dark)" />
+    <path d="M 32.0 261.8 L 47.7 267.6 L 63.4 265.2 L 79.1 266.5 L 94.8 267.1 L 110.5 266.1 L 126.2 268.0 L 141.8 268.0 L 157.5 268.0 L 173.2 268.0 L 188.9 267.6 L 204.6 268.0 L 220.3 267.1 L 236.0 268.0 L 251.7 268.0 L 267.4 268.0 L 283.1 267.4 L 298.8 265.4 L 314.5 267.4 L 330.2 268.0 L 345.8 268.0 L 361.5 266.5 L 377.2 266.3 L 392.9 266.5 L 408.6 263.3 L 424.3 265.2 L 440.0 266.1 L 455.7 251.9 L 471.4 259.4 L 487.1 266.1 L 502.8 267.1 L 518.5 267.8 L 534.2 267.8 L 549.8 267.8 L 565.5 257.7 L 581.2 268.0 L 596.9 268.0 L 612.6 268.0 L 628.3 267.6 L 644.0 268.0 L 659.7 268.0 L 675.4 268.0 L 691.1 268.0 L 706.8 267.4 L 722.5 268.0 L 738.2 268.0 L 753.8 267.6 L 769.5 268.0 L 785.2 256.6 L 800.9 250.8 L 816.6 255.7 L 832.3 228.0 L 848.0 258.8" fill="none" stroke="#3FB950" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+    <circle r="2.4" fill="#3FB950" opacity="0.95">
+      <animateMotion dur="7.5s" repeatCount="indefinite" path="M 32.0 261.8 L 47.7 267.6 L 63.4 265.2 L 79.1 266.5 L 94.8 267.1 L 110.5 266.1 L 126.2 268.0 L 141.8 268.0 L 157.5 268.0 L 173.2 268.0 L 188.9 267.6 L 204.6 268.0 L 220.3 267.1 L 236.0 268.0 L 251.7 268.0 L 267.4 268.0 L 283.1 267.4 L 298.8 265.4 L 314.5 267.4 L 330.2 268.0 L 345.8 268.0 L 361.5 266.5 L 377.2 266.3 L 392.9 266.5 L 408.6 263.3 L 424.3 265.2 L 440.0 266.1 L 455.7 251.9 L 471.4 259.4 L 487.1 266.1 L 502.8 267.1 L 518.5 267.8 L 534.2 267.8 L 549.8 267.8 L 565.5 257.7 L 581.2 268.0 L 596.9 268.0 L 612.6 268.0 L 628.3 267.6 L 644.0 268.0 L 659.7 268.0 L 675.4 268.0 L 691.1 268.0 L 706.8 267.4 L 722.5 268.0 L 738.2 268.0 L 753.8 267.6 L 769.5 268.0 L 785.2 256.6 L 800.9 250.8 L 816.6 255.7 L 832.3 228.0 L 848.0 258.8" />
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.06;0.92;1" dur="7.5s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="848.0" cy="258.8" r="3" fill="#3FB950" />
+    <circle cx="848.0" cy="258.8" r="3" fill="none" stroke="#3FB950" stroke-width="1.1">
+      <animate attributeName="r" values="3;9;9" keyTimes="0;0.7;1" dur="2.8s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.75;0;0" keyTimes="0;0.7;1" dur="2.8s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <rect x="0.5" y="0.5" width="879" height="295" rx="6" fill="none" stroke="#30363D" stroke-width="1" />
+</svg>

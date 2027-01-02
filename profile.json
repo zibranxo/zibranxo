@@ -1,0 +1,159 @@
+{
+  "schema": "https://schema.org/Person",
+  "name": "Arnav Sagar",
+  "handle": "zibranxo",
+  "profile_url": "https://github.com/zibranxo",
+  "bio": "Backend systems, LLM infrastructure & OSS \u00b7 B.Tech SE @ DTU",
+  "affiliation": "Delhi Technological University (DTU)",
+  "location": "Delhi, India",
+  "email": "arnavsagar_se24b01_038@dtu.ac.in",
+  "social": [
+    "https://linkedin.com/in/arnvsr",
+    "https://g.dev/arnvsr"
+  ],
+  "updated_utc": "2027-01-02",
+  "metrics": {
+    "contributions_1y": 759,
+    "active_days_1y": 87,
+    "peak_day_contributions": 158,
+    "current_streak_days": 0,
+    "longest_streak_days": 9,
+    "external_prs_merged": 27,
+    "external_prs_open": 15,
+    "external_prs_closed": 3,
+    "external_repositories_contributed": 21
+  },
+  "top_languages": [
+    {
+      "language": "Python",
+      "share_pct": 50.3
+    },
+    {
+      "language": "TypeScript",
+      "share_pct": 12.39
+    },
+    {
+      "language": "Jupyter Notebook",
+      "share_pct": 11.36
+    },
+    {
+      "language": "HTML",
+      "share_pct": 10.33
+    },
+    {
+      "language": "JavaScript",
+      "share_pct": 5.9
+    }
+  ],
+  "open_source_contributions": {
+    "merged_by_repo": {
+      "Anonymous-Ekansh/Orphic": 4,
+      "lakshaychhaba0001-sys/openbench-ai": 9,
+      "cassandra/home-information": 5,
+      "EvolvingLMMs-Lab/the-harness": 2,
+      "exmergo/dex": 1,
+      "selimfirat/pysad": 1,
+      "Brdx47/Ads-Spy": 4,
+      "mlflow/mlflow": 1
+    },
+    "open_by_repo": {
+      "ollama/ollama": 1,
+      "langgenius/dify": 1,
+      "vllm-project/vllm": 1,
+      "interviewstreet/hiring-agent": 1,
+      "pytorch/pytorch": 1,
+      "openclaw/openclaw": 1,
+      "keras-team/keras-hub": 1,
+      "BerriAI/litellm": 3,
+      "allenai/Olmo-core": 1,
+      "exmergo/dex": 1,
+      "IFCA-Advanced-Computing/frouros": 1,
+      "thedatumorg/TSB-AD": 1,
+      "wwrechard/pydlm": 1
+    },
+    "recent_merged_prs": [
+      {
+        "repo": "Anonymous-Ekansh/Orphic",
+        "title": "Unify Home, Mood and For you recommendation signals",
+        "url": "https://github.com/Anonymous-Ekansh/Orphic/pull/16"
+      },
+      {
+        "repo": "Anonymous-Ekansh/Orphic",
+        "title": "feat(recsys): Phase 3 \u2014 taste clusters, calibrated MMR, bandits, Daily Mixes & explanations",
+        "url": "https://github.com/Anonymous-Ekansh/Orphic/pull/3"
+      },
+      {
+        "repo": "Anonymous-Ekansh/Orphic",
+        "title": "feat(recsys): Phase 2 \u2014 multi-graph discovery, consensus scoring & Autoplay radio",
+        "url": "https://github.com/Anonymous-Ekansh/Orphic/pull/2"
+      },
+      {
+        "repo": "Anonymous-Ekansh/Orphic",
+        "title": "feat(recsys): Phase 1 \u2014 fix skip/replay tracking, aura.db v4, radio decoupling & eval harness",
+        "url": "https://github.com/Anonymous-Ekansh/Orphic/pull/1"
+      },
+      {
+        "repo": "lakshaychhaba0001-sys/openbench-ai",
+        "title": "feat(packaging): bundle datasets in wheel and resolve via importlib.resources (#284)",
+        "url": "https://github.com/lakshaychhaba0001-sys/openbench-ai/pull/390"
+      },
+      {
+        "repo": "cassandra/home-information",
+        "title": "Run antinode lifecycle hooks on auto-view revert",
+        "url": "https://github.com/cassandra/home-information/pull/530"
+      },
+      {
+        "repo": "lakshaychhaba0001-sys/openbench-ai",
+        "title": "feat(adapters): add native Google Gemini API provider",
+        "url": "https://github.com/lakshaychhaba0001-sys/openbench-ai/pull/302"
+      },
+      {
+        "repo": "cassandra/home-information",
+        "title": "Skip duplicate cold-start SensorHistory writes on restart",
+        "url": "https://github.com/cassandra/home-information/pull/529"
+      },
+      {
+        "repo": "lakshaychhaba0001-sys/openbench-ai",
+        "title": "feat(adapters): add native Anthropic Messages API provider",
+        "url": "https://github.com/lakshaychhaba0001-sys/openbench-ai/pull/301"
+      },
+      {
+        "repo": "lakshaychhaba0001-sys/openbench-ai",
+        "title": "feat(datasets): add 12 Hindi items to multilingual dataset",
+        "url": "https://github.com/lakshaychhaba0001-sys/openbench-ai/pull/300"
+      },
+      {
+        "repo": "lakshaychhaba0001-sys/openbench-ai",
+        "title": "docs(templates): convert issue templates to GitHub issue forms (#85)",
+        "url": "https://github.com/lakshaychhaba0001-sys/openbench-ai/pull/299"
+      },
+      {
+        "repo": "lakshaychhaba0001-sys/openbench-ai",
+        "title": "feat(runs): show tokens and estimated cost in runs compare",
+        "url": "https://github.com/lakshaychhaba0001-sys/openbench-ai/pull/298"
+      },
+      {
+        "repo": "lakshaychhaba0001-sys/openbench-ai",
+        "title": "tests(quality): verify near-duplicate search against brute-force refe\u2026",
+        "url": "https://github.com/lakshaychhaba0001-sys/openbench-ai/pull/297"
+      },
+      {
+        "repo": "cassandra/home-information",
+        "title": "Start 2-to-1 pointer gesture from remaining finger event",
+        "url": "https://github.com/cassandra/home-information/pull/526"
+      },
+      {
+        "repo": "lakshaychhaba0001-sys/openbench-ai",
+        "title": "perf(quality): speed up near-duplicate search on templated datasets",
+        "url": "https://github.com/lakshaychhaba0001-sys/openbench-ai/pull/292"
+      }
+    ]
+  },
+  "focus_areas": [
+    "Backend Systems & Distributed Ledgers",
+    "LLM Routing, Gateways & Inference Tooling",
+    "Hybrid RAG & Evaluation Pipelines",
+    "Applied Computer Vision & Edge AI",
+    "Open-Source Software"
+  ]
+}
